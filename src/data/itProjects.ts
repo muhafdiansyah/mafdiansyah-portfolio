@@ -1,12 +1,11 @@
 /**
- * IT SYSTEM ANALYSIS & PROJECT MANAGEMENT CASE STUDIES
+ * SYSTEM ANALYSIS & PROJECT MANAGEMENT CASE STUDIES
  * Source of truth: Uploaded IT Project Recap DOCX & Personal CV (QUICK Traktor).
  *
- * IMPORTANT — VISUAL PLACEHOLDER ARCHITECTURE:
- * Every project has EXACTLY THREE visual placeholder slots (`primary`, `supporting01`, `supporting02`).
- * These render intentional editorial schematic/wireframe placeholder compositions rather than
- * fabricated screenshots. To swap any slot with a real approved screenshot later, simply set
- * `imageSrc: "/images/it/your-file.png"` on that slot.
+ * VISUAL PLACEHOLDER ARCHITECTURE:
+ * Every project has 3 visual slots (`Primary Visual`, `Supporting Visual 01`, `Supporting Visual 02`).
+ * They render as a compact 3-column thumbnail grid and open in a full-screen lightbox when clicked.
+ * To replace any placeholder with a real screenshot later, set `imageSrc: "/images/it/your-file.png"`.
  */
 
 export type PlaceholderDiagramKind =
@@ -33,20 +32,18 @@ export type PlaceholderDiagramKind =
   | "screen-inventory";
 
 export interface ITPlaceholderSlot {
-  /** Slot identifier: primary visual, supporting visual 01, or supporting visual 02 */
   slot: "Primary Visual" | "Supporting Visual 01" | "Supporting Visual 02";
-  /** Placeholder visual title */
   label: string;
-  /** Brief description of what real visual belongs in this slot */
   caption: string;
-  /** Schematic SVG blueprint variant rendered while imageSrc is not yet supplied */
   diagramKind: PlaceholderDiagramKind;
-  /**
-   * PLACEHOLDER ASSET OVERRIDE:
-   * Leave undefined to display the intentional blueprint placeholder.
-   * Set to a public path (e.g. "/images/it/quantums-primary.png") to display a real image.
-   */
+  /** PLACEHOLDER ASSET OVERRIDE — set a public image path when ready */
   imageSrc?: string;
+}
+
+export interface ITProjectMetric {
+  value: string;
+  label: string;
+  accent: "cyan" | "ember" | "gold" | "emerald" | "violet";
 }
 
 export interface ITProjectCaseStudy {
@@ -60,19 +57,17 @@ export interface ITProjectCaseStudy {
   teamComposition?: string;
   overview: string;
   businessContext: string;
-  objectives: string[];
   responsibilities: string[];
   deliverables: string[];
-  impactMetrics: { value: string; label: string }[];
+  impactMetrics: ITProjectMetric[];
   tags: string[];
-  /** Exactly 3 visual placeholder slots per project */
   placeholders: [ITPlaceholderSlot, ITPlaceholderSlot, ITPlaceholderSlot];
 }
 
 export const IT_CORE_RESPONSIBILITIES = [
-  "Serving as an internal support and standardization function for the ICT unit (supporting the ICT developer team).",
-  "Ensuring established technical and UI/UX standards are implemented and followed consistently across software initiatives.",
-  "Supporting team capability readiness and ensuring resource competency aligns with project needs.",
+  "Support and standardize workflows inside the ICT unit for the internal developer team.",
+  "Make sure agreed UI/UX and coding standards are actually followed in day-to-day projects.",
+  "Help keep team capacity and technical competency ready for upcoming work.",
 ];
 
 export const IT_PROJECTS: ITProjectCaseStudy[] = [
@@ -82,52 +77,48 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     title: "UI Design System & UI Programming Standardization",
     shortTitle: "UI Design System",
     organization: "QUICK Traktor · Internal ICT Unit",
-    domain: "Design Systems & Front-End Governance",
+    domain: "Design Systems & Front-End Standards",
     role: "Project Manager · UI/UX Designer",
     teamComposition: "1 UI/UX Designer · 2 Web Programmers · 1 Android Programmer",
     overview:
-      "Standardization initiative establishing a unified UI/UX design system and reusable front-end component codebase across both Web and Android application development.",
+      "Built a shared UI/UX design system and reusable UI code components so Web and Android teams stop rebuilding the same screens from scratch.",
     businessContext:
-      "Internal Web and Android engineering teams required shared interface templates and standardized UI code components to eliminate inconsistent patterns and accelerate recurring application builds.",
-    objectives: [
-      "Establish a single source of truth for Web and Android UI component design and code implementation.",
-      "Document actionable UI/UX guidelines to enforce visual and behavioral consistency across ICT projects.",
-      "Reduce repetitive front-end implementation overhead and improve overall development velocity.",
-    ],
+      "Internal Web and Android developers needed consistent UI templates and ready-to-use component code to speed up builds and keep internal apps looking familiar.",
     responsibilities: [
-      "Analyzed and identified standard UI component requirements across Web and Android platforms.",
-      "Planned and managed the component development timeline and cross-functional milestones.",
-      "Designed standardized UI/UX component libraries covering core interaction patterns.",
-      "Supervised front-end implementation and evaluated delivered components against quality standards.",
+      "Identified which UI components Web and Android projects needed most.",
+      "Planned the development timeline and tracked component milestones.",
+      "Designed standard UI/UX components and documentation guidelines.",
+      "Reviewed built components with developers to make sure they matched the spec.",
     ],
     deliverables: [
-      "132 standardized Web UI component variants (inputs, tables, cards, buttons, alerts, banners, and related patterns).",
-      "66 standardized Android UI component variants built in parity with design specifications.",
-      "Comprehensive UI/UX standardization documentation and implementation guidelines.",
+      "132 Web UI component variants (inputs, tables, cards, buttons, alerts, banners, etc.).",
+      "66 Android UI component variants aligned with the Web design language.",
+      "UI/UX standardization guidelines and usage documentation.",
+      "Up to 40% faster application development.",
     ],
     impactMetrics: [
-      { value: "132", label: "Web UI Variants" },
-      { value: "66", label: "Android UI Variants" },
-      { value: "Up to 40%", label: "Faster App Development" },
+      { value: "132", label: "Web UI Variants", accent: "cyan" },
+      { value: "66", label: "Android UI Variants", accent: "violet" },
+      { value: "Up to 40%", label: "Faster App Development", accent: "emerald" },
     ],
-    tags: ["Design System", "Project Management", "UI/UX Guidelines", "Web & Android"],
+    tags: ["Design System", "Project Management", "UI Guidelines", "Web & Android"],
     placeholders: [
       {
         slot: "Primary Visual",
-        label: "Component Architecture Overview",
-        caption: "Placeholder slot for master Web & Android UI component library visual.",
+        label: "Component Library Overview",
+        caption: "Placeholder for master Web & Android UI component library visual.",
         diagramKind: "design-system-matrix",
       },
       {
         slot: "Supporting Visual 01",
-        label: "Token & Variant Specification",
-        caption: "Placeholder slot for inputs, tables, cards, alerts, and button state matrices.",
+        label: "Component States & Variants",
+        caption: "Placeholder for inputs, tables, cards, alerts, and button state matrix.",
         diagramKind: "component-tokens",
       },
       {
         slot: "Supporting Visual 02",
-        label: "UI/UX Standardization Guideline",
-        caption: "Placeholder slot for standardization handbook and developer handoff documentation.",
+        label: "UI/UX Guideline Documentation",
+        caption: "Placeholder for standardization handbook and developer handoff guide.",
         diagramKind: "guideline-doc",
       },
     ],
@@ -142,49 +133,44 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 UI/UX Designer · 2 Web Programmers",
     overview:
-      "End-to-end rebranding and modernization of the company's integrated web-based operational ERP system, elevating usability, responsive accessibility, and core platform capabilities.",
+      "Rebranded and modernized the company's integrated web operational system, adding mobile-responsive layouts, new features, and ongoing fixes.",
     businessContext:
-      "As a mission-critical integrated operational platform serving over 160 active company users, the web ERP needed cohesive visual modernization, mobile-responsive core views, new identity/notification capabilities, and systematic stabilization.",
-    objectives: [
-      "Rebrand and modernize core ERP interfaces with responsive, mobile-compatible layouts.",
-      "Deliver key user-facing capabilities including facial login, profile management, landing experience, and real-time notifications.",
-      "Execute structured system modifications and bug resolution while maintaining operational continuity.",
-    ],
+      "Used daily by 160+ internal staff, the ERP needed a cleaner visual identity, mobile-compatible primary views, real-time notifications, and steady bug cleanup.",
     responsibilities: [
-      "Analyzed business needs and defined functional requirements for platform enhancements and rebranding.",
-      "Created and managed the project development schedule, stakeholder discussions, and task prioritization.",
-      "Directed UI/UX strategy, wireframing, and responsive interface modernization across primary views.",
-      "Supervised implementation and performed testing verification across delivered features and fixes.",
+      "Gathered requirements and scoped changes for the rebranding and new features.",
+      "Planned the project timeline, priorities, and stakeholder reviews.",
+      "Designed the updated UI/UX and responsive layouts for the core views.",
+      "Tracked development progress and tested completed features and fixes.",
     ],
     deliverables: [
-      "Rebranded integrated web ERP serving 160+ users with 1,200+ average monthly accesses.",
-      "5 new features delivered: face login, user profile, landing page, real-time notifications, and supporting enhancements.",
-      "Logo and UI modernization across 4 primary responsive views (login, landing page, home, and profile).",
-      "Completed 28 system modification cases and resolved 29 system bugs/errors.",
+      "Rebranded system used by 160+ staff with 1,200+ average monthly accesses.",
+      "5 new features: face login, profile, landing page, real-time notifications, and updates.",
+      "Logo & responsive UI refresh across 4 main views (login, landing, home, profile).",
+      "28 system modifications and 29 bug/error fixes completed.",
     ],
     impactMetrics: [
-      { value: "160+", label: "Active Enterprise Users" },
-      { value: "1,200+", label: "Avg. Monthly Accesses" },
-      { value: "57", label: "Modifications & Fixes Shipped" },
+      { value: "160+", label: "Active Users", accent: "cyan" },
+      { value: "1,200+", label: "Avg. Monthly Accesses", accent: "gold" },
+      { value: "5 + 28 + 29", label: "Features · Mods · Fixes", accent: "emerald" },
     ],
-    tags: ["Enterprise ERP", "System Analysis", "Rebranding", "Responsive Web"],
+    tags: ["Web ERP", "System Analysis", "Rebranding", "Responsive UI"],
     placeholders: [
       {
         slot: "Primary Visual",
-        label: "QUANTUMS Web Platform Overview",
-        caption: "Placeholder slot for primary QUANTUMS ERP rebranded portal showcase.",
+        label: "QUANTUMS Rebranded Portal",
+        caption: "Placeholder for main QUANTUMS web ERP showcase.",
         diagramKind: "erp-overview",
       },
       {
         slot: "Supporting Visual 01",
         label: "4 Core Responsive Views",
-        caption: "Placeholder slot for Login, Landing, Home, and Profile responsive screens.",
+        caption: "Placeholder for Login, Landing, Home, and Profile responsive screens.",
         diagramKind: "responsive-views",
       },
       {
         slot: "Supporting Visual 02",
-        label: "Identity & Real-Time Notifications Flow",
-        caption: "Placeholder slot for face login flow and real-time notification system diagram.",
+        label: "Face Login & Real-Time Alerts",
+        caption: "Placeholder for authentication and notification flow diagram.",
         diagramKind: "auth-notifications",
       },
     ],
@@ -195,52 +181,47 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     title: "QUANTUMS Mobile",
     shortTitle: "QUANTUMS Mobile",
     organization: "QUICK Traktor · Enterprise Mobility",
-    domain: "Android Enterprise Application",
+    domain: "Android Operational App",
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 UI/UX Designer · 2 Android Programmers",
     overview:
-      "Development and architectural foundation of the company's mobile-based integrated operational ERP system for Android, built around reusable core modules and streamlined mobile navigation.",
+      "Built the Android version of the company's integrated operational system around 7 reusable core modules and clean mobile navigation.",
     businessContext:
-      "Extending integrated operational workflows to mobile required a reliable Android foundation covering secure device registration, authentication, session management, and internal app distribution.",
-    objectives: [
-      "Architect reusable core Android modules supporting authentication, authorization, sessions, and app updates.",
-      "Design intuitive, scalable mobile interfaces and optimized user flows for primary operational entry screens.",
-      "Coordinate Android engineering delivery and iterative stabilization orders.",
-    ],
+      "Bringing company operations to Android required solid shared foundations for login, device registration, sessions, notifications, and internal app updates.",
     responsibilities: [
-      "Analyzed mobile system requirements and scoped modular Android library architecture.",
-      "Established project timelines and coordinated milestones with Android developers and designers.",
-      "Designed mobile UI/UX, wireframes, and user flows for primary application views.",
-      "Monitored engineering execution and validated builds through testing prior to rollout.",
+      "Analyzed functional requirements for the mobile app and shared Android libraries.",
+      "Set project timelines and coordinated milestones with Android developers.",
+      "Designed mobile UI/UX screens and user flows for login, home, and profile.",
+      "Monitored engineering progress and tested builds before release.",
     ],
     deliverables: [
-      "7 foundational Android modules/libraries: authentication, authorization, device registration, session management, notifications, app update, and internal app store.",
-      "3 primary mobile interfaces: Login, Home, and Profile views.",
-      "Completed 4 system modification orders and 2 bug/error resolution orders.",
+      "7 Android modules/libraries: auth, authorization, device registration, session, notifications, app update, and internal app store.",
+      "3 main mobile screens: Login, Home, and Profile.",
+      "4 system modification orders and 2 bug/error fixes completed.",
     ],
     impactMetrics: [
-      { value: "7", label: "Core Android Modules" },
-      { value: "3", label: "Primary Mobile Views" },
-      { value: "6", label: "Enhancement & Fix Orders" },
+      { value: "7", label: "Android Core Modules", accent: "cyan" },
+      { value: "3", label: "Main Mobile Views", accent: "violet" },
+      { value: "4 + 2", label: "Mods & Bug Fixes", accent: "emerald" },
     ],
-    tags: ["Android Mobile ERP", "System Architecture", "UI/UX Flow", "Project Management"],
+    tags: ["Android ERP", "Mobile Architecture", "UI/UX Flow", "Project Management"],
     placeholders: [
       {
         slot: "Primary Visual",
-        label: "Mobile ERP Interface Concept",
-        caption: "Placeholder slot for primary QUANTUMS Mobile Android presentation.",
+        label: "Mobile App Main Screens",
+        caption: "Placeholder for QUANTUMS Mobile Login, Home, and Profile screens.",
         diagramKind: "mobile-screens",
       },
       {
         slot: "Supporting Visual 01",
         label: "7-Module Android Library Map",
-        caption: "Placeholder slot for Auth, Session, Device Reg, Notifications, and App Store modules.",
+        caption: "Placeholder for shared auth, session, device reg, and app store modules.",
         diagramKind: "mobile-modules",
       },
       {
         slot: "Supporting Visual 02",
         label: "Device Registration & Session Flow",
-        caption: "Placeholder slot for authentication and mobile lifecycle sequence diagram.",
+        caption: "Placeholder for mobile authentication and session sequence flow.",
         diagramKind: "device-session-flow",
       },
     ],
@@ -251,52 +232,47 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     title: "ICT Support Center",
     shortTitle: "ICT Support Center",
     organization: "QUICK Traktor · Internal ICT Operations",
-    domain: "IT Service & Order Management System",
+    domain: "IT Order Management System",
     role: "System Analyst · Project Manager · Technical & UI/UX Designer",
     teamComposition: "3 Web Programmers",
     overview:
-      "Ongoing maintenance, workflow optimization, and functional evolution of the internal ICT order management and administration platform.",
+      "Maintained and expanded the internal ICT order administration system with better dashboards, clearer flows, and faster troubleshooting.",
     businessContext:
-      "Internal ICT teams rely on the ICT Support Center to administer incoming requests, monitor work-in-progress workloads, track rejected tickets, and govern standard turnaround times.",
-    objectives: [
-      "Analyze operational bottlenecks and expand visibility through dedicated WIP and rejection dashboards.",
-      "Standardize request turnaround tracking via configurable order time settings and evaluation workflows.",
-      "Maintain platform reliability through structured modification delivery and timely bug troubleshooting.",
-    ],
+      "ICT teams rely on this platform to handle work orders, watch work-in-progress loads, track rejected tickets, and enforce standard turnaround times.",
     responsibilities: [
-      "Analyzed operational workflows and identified system enhancement requirements.",
-      "Designed UI/UX screens, system flowcharts, and Entity-Relationship Diagrams (ERD) as needed.",
-      "Diagnosed and troubleshot operational system issues alongside web developers.",
-      "Supervised development cycles and executed testing verification on completed orders.",
+      "Analyzed operational requests and defined functional system changes.",
+      "Created UI/UX mockups, system flowcharts, and ERDs whenever needed.",
+      "Troubleshot day-to-day system issues directly with web programmers.",
+      "Oversaw implementation and tested finished feature and fix orders.",
     ],
     deliverables: [
-      "4 new feature orders delivered: evaluation module, reject dashboard, project WIP dashboard, and standard order time settings.",
-      "16 system modification orders covering process flow refinements and UX improvements.",
-      "14 system bug and error resolution orders completed.",
+      "4 new feature orders: evaluation feature, reject dashboard, project WIP dashboard, and standard order time settings.",
+      "16 system modification orders improving workflows and usability.",
+      "14 bug and error fix orders resolved.",
     ],
     impactMetrics: [
-      { value: "4", label: "New Feature Orders" },
-      { value: "16", label: "Workflow Modifications" },
-      { value: "14", label: "Bug/Error Fixes" },
+      { value: "4", label: "New Feature Orders", accent: "cyan" },
+      { value: "16", label: "Workflow Modifications", accent: "gold" },
+      { value: "14", label: "Bug & Error Fixes", accent: "ember" },
     ],
-    tags: ["System Analysis", "ERD & Flowchart", "Order Management", "Dashboard UX"],
+    tags: ["System Analysis", "ERD & Flowchart", "Order Management", "Dashboards"],
     placeholders: [
       {
         slot: "Primary Visual",
-        label: "WIP & Reject Dashboard Layout",
-        caption: "Placeholder slot for ICT Support Center operational dashboard visual.",
+        label: "WIP & Reject Dashboard",
+        caption: "Placeholder for ICT Support Center monitoring dashboard.",
         diagramKind: "ticket-dashboard",
       },
       {
         slot: "Supporting Visual 01",
-        label: "System Flowchart & ERD Schematic",
-        caption: "Placeholder slot for ICT order lifecycle flowchart and data entity diagram.",
+        label: "Flowchart & ERD Diagram",
+        caption: "Placeholder for ICT order workflow and entity relationship schematic.",
         diagramKind: "erd-workflow",
       },
       {
         slot: "Supporting Visual 02",
-        label: "Standard Order Time & Evaluation Spec",
-        caption: "Placeholder slot for SLA configuration and ticket evaluation documentation.",
+        label: "Order Time & Evaluation Setup",
+        caption: "Placeholder for standard order time settings and ticket evaluation.",
         diagramKind: "sla-metrics",
       },
     ],
@@ -310,48 +286,43 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     domain: "AI-Driven Front-End Standardization",
     role: "Front-end Standardization Lead",
     overview:
-      "Front-end architecture and standardization leadership for an AI-driven user interface generation system, ensuring generated code stays consistent, usable, and maintainable.",
+      "Defined UI standards and reusable HTML templates for an AI-assisted UI generation workflow so generated interfaces stay clean and maintainable.",
     businessContext:
-      "To make AI-generated user interfaces viable for production internal software, outputs required strict guardrails, reusable component definitions, and structured HTML templates aligned with the company's design system.",
-    objectives: [
-      "Define clear UI standards and reusable HTML/component templates consumable by AI-driven front-end generation.",
-      "Evaluate AI-generated interface outputs for usability, structural consistency, and design-system adherence.",
-      "Align developers around reliable patterns to improve long-term maintainability of generated front-ends.",
-    ],
+      "AI-generated screens needed strict component guidelines and consistent HTML templates to match our design system and remain practical for developers to maintain.",
     responsibilities: [
-      "Led front-end standardization initiatives for the AI-driven UI generation pipeline.",
-      "Defined reusable component specifications and baseline HTML templates for generation consistency.",
-      "Reviewed and evaluated AI outputs against usability criteria and internal design system rules.",
-      "Coordinated with developers to refine templates and strengthen output reliability.",
+      "Led front-end standardization for the AI-driven UI generation system.",
+      "Defined reusable UI components and HTML base templates.",
+      "Evaluated AI-generated outputs for consistency, usability, and design-system fit.",
+      "Coordinated with developers to make generated interfaces more reliable.",
     ],
     deliverables: [
-      "Standardized UI definitions, reusable front-end components, and HTML template library for AI generation.",
-      "Structured evaluation rubric checking consistency, usability, and design-system compliance.",
-      "Improved reliability and maintainability across AI-generated front-end interfaces.",
+      "UI standards, reusable component specs, and baseline HTML templates for AI generation.",
+      "Output review criteria checking usability and design-system alignment.",
+      "More consistent, easier-to-maintain AI-generated front-end code.",
     ],
     impactMetrics: [
-      { value: "UI Standards", label: "AI Guardrail Definitions" },
-      { value: "HTML Templates", label: "Reusable Generation Base" },
-      { value: "QA Rubric", label: "Design System Alignment" },
+      { value: "UI Specs", label: "AI Guardrails", accent: "cyan" },
+      { value: "HTML Base", label: "Reusable Templates", accent: "violet" },
+      { value: "Design QA", label: "Consistency Checks", accent: "emerald" },
     ],
-    tags: ["AI UI Generation", "Front-End Standards", "HTML Templates", "Design QA"],
+    tags: ["AI UI Generation", "Front-End Standards", "HTML Templates", "QA Review"],
     placeholders: [
       {
         slot: "Primary Visual",
         label: "AI UI Standardization Pipeline",
-        caption: "Placeholder slot for AI prompt-to-standard-UI workflow visualization.",
+        caption: "Placeholder for AI generation-to-standard-UI workflow.",
         diagramKind: "ai-pipeline",
       },
       {
         slot: "Supporting Visual 01",
-        label: "Reusable HTML Template Blueprint",
-        caption: "Placeholder slot for standardized component markup and layout templates.",
+        label: "Reusable HTML Templates",
+        caption: "Placeholder for standardized component markup and layouts.",
         diagramKind: "html-template-grid",
       },
       {
         slot: "Supporting Visual 02",
-        label: "Output Consistency Evaluation Matrix",
-        caption: "Placeholder slot for design-system compliance review checklist.",
+        label: "Output Consistency Review",
+        caption: "Placeholder for design-system compliance checklist.",
         diagramKind: "qa-evaluation",
       },
     ],
@@ -362,51 +333,46 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     title: "Insentif Report (LHK) Programmer",
     shortTitle: "Insentif Report (LHK)",
     organization: "QUICK Traktor · Internal ICT Unit",
-    domain: "Workflow & Performance Reporting System",
+    domain: "Performance Reporting Platform",
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 Web Programmer",
     overview:
-      "End-to-end redesign and development of the LHK (Daily Work Report) incentive reporting system for ICT unit programmers, streamlining data entry, approval routing, and PDF reporting.",
+      "Rebuilt the daily work report (LHK) incentive platform for ICT programmers, simplifying the UI and cutting estimated task time nearly in half.",
     businessContext:
-      "The legacy reporting process created friction in routine programmer reporting and review cycles. A complete overhaul of both UI and workflow mechanics was needed to speed up task completion and formalize approvals.",
-    objectives: [
-      "Redesign the end-to-end reporting workflow to dramatically cut task completion time.",
-      "Deliver structured input, multi-step approval, automated PDF export, and notification capabilities.",
-      "Ensure clean implementation and verification in close collaboration with the assigned web developer.",
-    ],
+      "Programmers needed a simpler way to log LHK reports, route approvals, generate PDFs, and receive status updates without repetitive manual steps.",
     responsibilities: [
-      "Analyzed programmer reporting pain points and identified functional system requirements.",
-      "Drafted project timelines and managed delivery scope with the web developer.",
-      "Designed the refreshed UI/UX and streamlined reporting/approval interaction flows.",
-      "Oversaw implementation and validated all features through end-to-end testing.",
+      "Mapped programmer reporting pain points and defined system requirements.",
+      "Created the development timeline and coordinated with the web programmer.",
+      "Redesigned the interface and streamlined the input-to-approval workflow.",
+      "Supervised implementation and tested all features end to end.",
     ],
     deliverables: [
-      "Comprehensive system overhaul featuring updated UI and streamlined workflow efficiency, estimating up to 50% faster task completion.",
-      "4 core functional modules: structured LHK input, approval mechanism, automated PDF generation, and status notifications.",
+      "Full UI and workflow overhaul cutting estimated task completion time by up to 50%.",
+      "4 core features: LHK input, approval mechanism, PDF generation, and notifications.",
     ],
     impactMetrics: [
-      { value: "Up to 50%", label: "Est. Faster Task Completion" },
-      { value: "4 Core", label: "End-to-End Modules" },
-      { value: "PDF + Approval", label: "Automated Reporting Loop" },
+      { value: "Up to 50%", label: "Faster Task Completion", accent: "emerald" },
+      { value: "4", label: "Core Features Built", accent: "cyan" },
+      { value: "Auto PDF", label: "Approval & Export Flow", accent: "gold" },
     ],
-    tags: ["Process Optimization", "System Analysis", "Approval Workflow", "PDF Reporting"],
+    tags: ["Workflow Redesign", "System Analysis", "Approval Flow", "PDF Export"],
     placeholders: [
       {
         slot: "Primary Visual",
-        label: "Redesigned LHK Reporting Workspace",
-        caption: "Placeholder slot for primary LHK Programmer reporting screen visual.",
+        label: "Redesigned LHK Workspace",
+        caption: "Placeholder for primary LHK Programmer reporting screen.",
         diagramKind: "lhk-workflow",
       },
       {
         slot: "Supporting Visual 01",
         label: "Input → Approval → PDF Flow",
-        caption: "Placeholder slot for approval routing, notifications, and PDF export pipeline.",
+        caption: "Placeholder for approval routing, alerts, and PDF generation flow.",
         diagramKind: "approval-pdf-flow",
       },
       {
         slot: "Supporting Visual 02",
-        label: "Workflow Efficiency Comparison",
-        caption: "Placeholder slot for streamlined process flow reducing completion time by ~50%.",
+        label: "Workflow Time Reduction",
+        caption: "Placeholder for streamlined process comparison (~50% faster).",
         diagramKind: "efficiency-comparison",
       },
     ],
@@ -416,49 +382,45 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     index: "07",
     title: "Kaizen",
     shortTitle: "Kaizen Reporting",
-    organization: "QUICK Traktor · Company-Wide Improvement",
-    domain: "Continuous Improvement Idea Platform",
+    organization: "QUICK Traktor · Continuous Improvement",
+    domain: "Staff Improvement Idea Platform",
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 Web Programmer",
     overview:
-      "System architecture and UI/UX design of a dedicated continuous-improvement (Kaizen) idea reporting platform enabling company staff to submit and track improvement initiatives.",
+      "Designed a dedicated Kaizen idea reporting system so company staff can easily submit and track continuous-improvement suggestions.",
     businessContext:
-      "Supporting a structured company-wide Kaizen culture required a dedicated, approachable digital channel where staff members could clearly document and track improvement proposals.",
-    objectives: [
-      "Define functional requirements and information architecture for staff Kaizen submissions.",
-      "Plan development milestones and design a clear, accessible multi-screen interface.",
-    ],
+      "Company staff needed a straightforward digital space to log Kaizen improvement ideas with a clean structure across menus and submission screens.",
     responsibilities: [
-      "Analyzed functional requirements for continuous-improvement idea reporting.",
-      "Created the project development schedule and delivery roadmap.",
-      "Designed the complete system UI/UX architecture across menus and functional screens.",
+      "Analyzed functional requirements for staff Kaizen idea reporting.",
+      "Built the project development timeline.",
+      "Designed the full UI/UX structure across menus and pages.",
     ],
     deliverables: [
-      "Complete system UI/UX blueprint for the new Kaizen reporting application covering 2 primary menus and 11 page screens.",
+      "Complete system UI/UX design covering 2 main menus and 11 page screens.",
     ],
     impactMetrics: [
-      { value: "2 Menus", label: "Core Navigation Pillars" },
-      { value: "11 Screens", label: "Designed Page Interfaces" },
-      { value: "Staff-Wide", label: "Continuous Improvement Scope" },
+      { value: "2 Menus", label: "Core Navigation Areas", accent: "cyan" },
+      { value: "11", label: "Designed Page Screens", accent: "violet" },
+      { value: "Staff-Wide", label: "Kaizen Scope", accent: "gold" },
     ],
     tags: ["Information Architecture", "System Design", "UI/UX Blueprint", "Kaizen"],
     placeholders: [
       {
         slot: "Primary Visual",
-        label: "Kaizen Platform Information Architecture",
-        caption: "Placeholder slot for 2-menu Kaizen platform structure overview.",
+        label: "Kaizen Structure Overview",
+        caption: "Placeholder for 2-menu Kaizen platform navigation map.",
         diagramKind: "kaizen-sitemap",
       },
       {
         slot: "Supporting Visual 01",
-        label: "Staff Idea Submission Wireframe",
-        caption: "Placeholder slot for Kaizen proposal form and tracking screen blueprint.",
+        label: "Idea Submission Wireframe",
+        caption: "Placeholder for staff Kaizen submission form blueprint.",
         diagramKind: "idea-submission-wireframe",
       },
       {
         slot: "Supporting Visual 02",
-        label: "11-Screen Interface Inventory",
-        caption: "Placeholder slot for mapped multi-screen overview across all 11 designed pages.",
+        label: "11-Screen Page Inventory",
+        caption: "Placeholder for overview of all 11 designed page screens.",
         diagramKind: "screen-inventory",
       },
     ],

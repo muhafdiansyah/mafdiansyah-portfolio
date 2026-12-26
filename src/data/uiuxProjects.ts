@@ -1,7 +1,6 @@
 /**
  * UI/UX DESIGN PORTFOLIO DATA
  * Source of truth: https://www.behance.net/mafdiansyah (7 verified published projects) + UGM Thesis from CV.
- * Zero fabricated projects or fabricated case-study claims.
  */
 
 export interface UIUXProject {
@@ -10,7 +9,6 @@ export interface UIUXProject {
   title: string;
   category: "Web & Dashboard" | "Mobile App";
   behanceUrl: string;
-  /** Local cached cover downloaded from Behance CDN, with Behance original URL as fallback */
   imageSrc: string;
   fallbackImageSrc: string;
   tools: string[];
@@ -32,7 +30,7 @@ export const UIUX_PROJECTS: UIUXProject[] = [
     tools: ["Figma", "Adobe Photoshop"],
     tags: ["Mobile App", "Product Design", "UI/UX", "Education", "Anatomy"],
     contextNote:
-      "Undergraduate Thesis Project (UGM) — User-Centered Design UI prototype crafted to enhance user experience in a human head anatomy learning application.",
+      "My UGM undergraduate thesis project — a user-centered UI prototype built to make learning human head anatomy clearer and easier to navigate.",
   },
   {
     id: "finance-management-dashboard",

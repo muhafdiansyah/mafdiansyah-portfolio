@@ -59,9 +59,8 @@ export function UIUXPortfolioClient() {
                 </MaskedLine>
               </h1>
               <p className="mt-5 max-w-2xl text-base md:text-lg text-[#5A564E] leading-relaxed">
-                Seven published interface explorations and product concepts from my
-                Behance portfolio—spanning web dashboards, mobile apps, and my UGM
-                User-Centered Design undergraduate thesis prototype.
+                Seven UI designs I published on Behance — covering web dashboards,
+                mobile apps, and my UGM undergraduate thesis prototype.
               </p>
             </div>
 

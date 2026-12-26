@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { SKILL_GROUPS } from "@/data/profile";
+import React from "react";
+import { Briefcase, Code2, Globe, Sliders } from "lucide-react";
+import { SKILL_GROUPS, type SkillGroup } from "@/data/profile";
 import { FadeUp, SectionHeading } from "@/components/MotionPrimitives";
 import { SpotlightCard } from "@/components/effects/SpotlightCard";
 
@@ -31,14 +32,40 @@ const MARQUEE_ROW_2 = [
   "Canva",
 ];
 
+const GROUP_ICONS: Record<SkillGroup["icon"], React.ComponentType<{ className?: string }>> = {
+  briefcase: Briefcase,
+  code: Code2,
+  sliders: Sliders,
+  globe: Globe,
+};
+
+const GROUP_ACCENTS: Record<
+  SkillGroup["accent"],
+  { iconWrap: string; spotlight: string; index: string }
+> = {
+  cyan: {
+    iconWrap: "border-[#62C5D8]/40 bg-[#62C5D8]/15 text-[#7CE0F3]",
+    spotlight: "rgba(98, 197, 216, 0.12)",
+    index: "text-[#7CE0F3]",
+  },
+  ember: {
+    iconWrap: "border-[#E85D3F]/40 bg-[#E85D3F]/15 text-[#FF856B]",
+    spotlight: "rgba(232, 93, 63, 0.13)",
+    index: "text-[#FF856B]",
+  },
+  gold: {
+    iconWrap: "border-[#E5B869]/40 bg-[#E5B869]/15 text-[#FAD68F]",
+    spotlight: "rgba(229, 184, 105, 0.12)",
+    index: "text-[#FAD68F]",
+  },
+  emerald: {
+    iconWrap: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300",
+    spotlight: "rgba(52, 211, 153, 0.12)",
+    index: "text-emerald-300",
+  },
+};
+
 export function SkillsSection() {
-  const [activeGroup, setActiveGroup] = useState<string>("all");
-
-  const visibleGroups =
-    activeGroup === "all"
-      ? SKILL_GROUPS
-      : SKILL_GROUPS.filter((g) => g.id === activeGroup);
-
   return (
     <section
       id="skills"
@@ -51,42 +78,13 @@ export function SkillsSection() {
             eyebrow="Skills & Tools"
             title={
               <>
-                Verified craft &amp;{" "}
+                What I work{" "}
                 <span className="font-serif italic font-normal text-[#E85D3F]">
-                  production stack
+                  with
                 </span>
               </>
             }
-            description="Capabilities and daily software drawn directly from my CV—bridging enterprise analysis, interface prototyping, and motion production."
-            rightSlot={
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveGroup("all")}
-                  className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                    activeGroup === "all"
-                      ? "bg-[#F4F1EA] text-[#0A0A0C]"
-                      : "border border-[#F4F1EA]/15 text-[#A19C92] hover:text-[#F4F1EA]"
-                  }`}
-                >
-                  All
-                </button>
-                {SKILL_GROUPS.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => setActiveGroup(g.id)}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                      activeGroup === g.id
-                        ? "bg-[#E85D3F] text-[#0A0A0C]"
-                        : "border border-[#F4F1EA]/15 text-[#A19C92] hover:text-[#F4F1EA]"
-                    }`}
-                  >
-                    {g.index}
-                  </button>
-                ))}
-              </div>
-            }
+            description="Skills and software I use regularly across software analysis, project management, interface design, and video editing."
           />
         </FadeUp>
       </div>
@@ -125,51 +123,59 @@ export function SkillsSection() {
         </div>
       </div>
 
-      {/* Editorial Capability Clusters */}
+      {/* Four Capability Clusters with Category Icons (No Filters) */}
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div
-          className={`grid grid-cols-1 ${
-            visibleGroups.length === 1 ? "md:grid-cols-1" : "md:grid-cols-2"
-          } gap-6`}
-        >
-          {visibleGroups.map((group, idx) => (
-            <FadeUp key={group.id} delay={idx * 0.06}>
-              <SpotlightCard
-                spotlightColor="rgba(232, 93, 63, 0.12)"
-                className="h-full rounded-2xl border border-[#F4F1EA]/12 bg-[#121216] p-6 sm:p-8 hover:border-[#F4F1EA]/25 transition-colors"
-              >
-              <div className="h-full flex flex-col justify-between gap-6">
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="font-mono text-xs text-[#E85D3F]">
-                      {group.index}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#69655E]">
-                      {group.items.length} Entries
-                    </span>
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F4F1EA]">
-                    {group.label}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#A19C92] leading-relaxed">
-                    {group.description}
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SKILL_GROUPS.map((group, idx) => {
+            const Icon = GROUP_ICONS[group.icon];
+            const accent = GROUP_ACCENTS[group.accent];
 
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-lg border border-[#F4F1EA]/14 bg-[#0A0A0C]/80 px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#E8E4DC] transition-all duration-200 hover:border-[#E85D3F]/60 hover:text-[#F4F1EA] hover:-translate-y-0.5"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              </SpotlightCard>
-            </FadeUp>
-          ))}
+            return (
+              <FadeUp key={group.id} delay={idx * 0.06}>
+                <SpotlightCard
+                  spotlightColor={accent.spotlight}
+                  className="group h-full rounded-2xl border border-[#F4F1EA]/12 bg-[#121216] p-6 sm:p-8 hover:border-[#F4F1EA]/25 transition-colors"
+                >
+                  <div className="h-full flex flex-col justify-between gap-6">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accent.iconWrap} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
+                          >
+                            <Icon className="w-5 h-5" />
+                          </span>
+                          <span className={`font-mono text-xs ${accent.index}`}>
+                            {group.index}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#69655E]">
+                          {group.items.length} Items
+                        </span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F4F1EA]">
+                        {group.label}
+                      </h3>
+                      <p className="mt-2 text-sm text-[#A19C92] leading-relaxed">
+                        {group.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-lg border border-[#F4F1EA]/14 bg-[#0A0A0C]/80 px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#E8E4DC] transition-all duration-200 hover:border-[#E85D3F]/60 hover:text-[#F4F1EA] hover:-translate-y-0.5"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </FadeUp>
+            );
+          })}
         </div>
       </div>
     </section>

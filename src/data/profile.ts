@@ -1,3 +1,20 @@
+export interface MetricHighlight {
+  value: string;
+  label: string;
+  accent: "cyan" | "ember" | "gold" | "emerald" | "violet";
+  icon:
+    | "zap"
+    | "layers"
+    | "sparkles"
+    | "wrench"
+    | "smartphone"
+    | "shield"
+    | "film"
+    | "eye"
+    | "star"
+    | "globe";
+}
+
 export interface ExperienceItem {
   id: string;
   role: string;
@@ -8,7 +25,7 @@ export interface ExperienceItem {
   type: "Full-Time" | "Freelance";
   summary: string;
   highlights: string[];
-  metrics?: { label: string; value: string }[];
+  metrics: MetricHighlight[];
 }
 
 export interface CertificationItem {
@@ -29,6 +46,8 @@ export interface SkillGroup {
   id: string;
   label: string;
   index: string;
+  icon: "briefcase" | "code" | "sliders" | "globe";
+  accent: "cyan" | "ember" | "gold" | "emerald";
   description: string;
   items: string[];
 }
@@ -37,20 +56,15 @@ export const PROFILE = {
   name: "Muhammad Afdiansyah",
   shortName: "Afdiansyah",
   creativeAlias: "RayquazaMV",
-  location: "Special Region of Yogyakarta, Indonesia",
-  headline: {
-    line1: "Systems architected",
-    line2: "with clarity.",
-    line3: "Stories cut",
-    line4: "in motion.",
-  },
+  location: "Yogyakarta, Indonesia",
+  /**
+   * PROFILE PICTURE PLACEHOLDER:
+   * Replace `undefined` with `"/images/profile.jpg"` (after adding your photo
+   * into `public/images/profile.jpg`) to display your real portrait.
+   */
+  avatarSrc: undefined as string | undefined,
   intro:
-    "Information Technology graduate from Universitas Gadjah Mada bridging two distinct worlds: structured IT System Analysis & Project Management for enterprise digital products, and expressive Motion Design & Video Editing for global creators—supported by a foundation in UI/UX design.",
-  disciplines: [
-    "System Analysis & Project Management",
-    "Motion Design & Video Editing",
-    "UI/UX Design",
-  ],
+    "I'm an Information Technology graduate from Universitas Gadjah Mada. As a System Analyst and IT Project Manager, I help teams turn day-to-day business needs into reliable web and mobile software. Alongside that, I work as a freelance Motion Designer and Video Editor (RayquazaMV) for creators around the world — with UI/UX design connecting both sides.",
   contacts: {
     instagram: {
       label: "Instagram",
@@ -101,38 +115,93 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "July 2024 — Present",
     type: "Full-Time",
     summary:
-      "Leading end-to-end web and mobile software delivery across the SDLC—translating complex operational challenges into standardized, scalable enterprise systems and unified UI foundations.",
+      "Managing internal web and Android application projects from early requirement analysis through testing and rollout, while building shared UI standards for the ICT development team.",
     highlights: [
-      "Documented end-to-end system requirements including problem identification, requirement analysis, UI/UX specifications, access control matrices, process flows, use case diagrams, flowcharts, ERDs, and user manuals.",
-      "Led cross-functional teams of designers and web/Android developers to build standardized UI design systems and front-end foundations, increasing application development efficiency by up to 40%.",
-      "Managed project scope, workflow scheduling, task prioritization, and stakeholder alignment across enterprise ERP and internal ICT platforms.",
-      "Established Quality Control (QC) standards alongside testers to enforce technical consistency, usability, and system performance.",
-      "Supported internal IT resource management including recruitment coordination, training, and competency evaluation.",
+      "Wrote system requirements covering problem framing, UI/UX specs, access control rules, process flows, use case diagrams, flowcharts, ERDs, and user manuals.",
+      "Led designers and web/Android programmers in building a shared UI design system and front-end component standard, cutting app development time by up to 40%.",
+      "Coordinated designers, programmers, testers, and internal stakeholders to keep project scope, priorities, and schedules on track.",
+      "Worked closely with testers to set practical QC standards around consistency, usability, and performance.",
+      "Assisted with internal IT team support including recruitment coordination, onboarding training, and competency evaluation.",
     ],
     metrics: [
-      { value: "40%", label: "Faster dev efficiency via UI standardization" },
-      { value: "198", label: "Standardized Web & Android UI variants" },
+      {
+        value: "Up to 40%",
+        label: "Faster app development",
+        accent: "cyan",
+        icon: "zap",
+      },
+      {
+        value: "198",
+        label: "Web & Android UI variants",
+        accent: "violet",
+        icon: "layers",
+      },
+      {
+        value: "13+",
+        label: "New features shipped",
+        accent: "emerald",
+        icon: "sparkles",
+      },
+      {
+        value: "48",
+        label: "System modifications done",
+        accent: "gold",
+        icon: "wrench",
+      },
+      {
+        value: "7",
+        label: "Core Android modules built",
+        accent: "cyan",
+        icon: "smartphone",
+      },
+      {
+        value: "45",
+        label: "Bugs & errors fixed",
+        accent: "ember",
+        icon: "shield",
+      },
     ],
   },
   {
     id: "freelance-motion",
     role: "Motion Graphic Designer & Video Editor",
-    organization: "Freelance & Independent Studio",
-    organizationSub: "RayquazaMV · VGen & X/Twitter",
-    location: "Yogyakarta, Indonesia · Global Clients",
+    organization: "Freelance · RayquazaMV",
+    organizationSub: "VGen & X (Twitter)",
+    location: "Yogyakarta, Indonesia · Remote Worldwide",
     period: "June 2021 — Present",
     type: "Freelance",
     summary:
-      "Directing and animating music videos, kinetic typography, and debut teasers for international VTubers, vocalists, and entertainment agencies.",
+      "Creating animated music videos, lyric videos, debut teasers, and motion graphics for singers, independent creators, and VTuber agencies around the world.",
     highlights: [
-      "Produced 50+ motion graphics pieces, animated music videos, lyric videos, and promotional teasers for international clients, accumulating over 10M+ total views.",
-      "Collaborated with major VTuber agency Hololive across Japan (JP), English (EN), and Indonesia (ID) branches—including Tokino Sora, AZKi, Moona Hoshinova, and Usada Pekora covers.",
-      "Maintained a verified 5.0-star rating across 92 client reviews on VGen with structured revision and preview milestones.",
+      "Produced 50+ music videos, lyric animations, and motion graphics pieces for international clients, reaching more than 10M+ combined views.",
+      "Worked with independent creators, vocalists, and entertainment agencies including Hololive across multiple branches.",
+      "Rated 5.0 stars across 100+ VGen reviews through clear communication, progress previews, and reliable turnaround.",
     ],
     metrics: [
-      { value: "50+", label: "Music videos & motion works" },
-      { value: "10M+", label: "Cumulative audience views" },
-      { value: "5.0★", label: "VGen rating (92 reviews)" },
+      {
+        value: "50+",
+        label: "Music videos & motion works",
+        accent: "ember",
+        icon: "film",
+      },
+      {
+        value: "10M+",
+        label: "Total views worldwide",
+        accent: "gold",
+        icon: "eye",
+      },
+      {
+        value: "5.0★",
+        label: "100+ VGen reviews",
+        accent: "emerald",
+        icon: "star",
+      },
+      {
+        value: "Global",
+        label: "Indie & agency clients",
+        accent: "cyan",
+        icon: "globe",
+      },
     ],
   },
 ];
@@ -141,6 +210,8 @@ export const EDUCATION = {
   institution: "Universitas Gadjah Mada (UGM)",
   degree: "Bachelor of Engineering in Information Technology",
   location: "Yogyakarta, Indonesia",
+  enrolled: "August 2019",
+  graduated: "November 2023",
   period: "August 2019 — November 2023",
   gpa: "3.52 / 4.00",
   honor: "Cum Laude · Graduated with Honor",
@@ -175,21 +246,21 @@ export const ACTIVITIES: ActivityItem[] = [
     organization: "Community Service Program (KKN-PPM UGM 2022)",
     period: "June 2022 — August 2022",
     summary:
-      "Led the design and documentation team, managed production timelines, and created visual documentation assets.",
+      "Led the design and documentation team, managed production timelines, and documented program activities.",
   },
   {
     role: "Entrepreneur Division Staff",
     organization: "DTETI Student Organization",
     period: "January 2020 — December 2021",
     summary:
-      "Contributed to product design, sales, and business development initiatives; organized 'Bincang-Bincang Bisnis 2021'.",
+      "Helped with product design, sales, and business development; co-organized 'Bincang-Bincang Bisnis 2021'.",
   },
   {
     role: "Video Editor & Vice Coordinator",
     organization: "Technocorner 2020 & 2021",
     period: "November 2019 — June 2021",
     summary:
-      "Directed event video production, content planning, motion graphics, and event documentation.",
+      "Led event video production, content planning, motion graphics, and event documentation.",
   },
 ];
 
@@ -198,7 +269,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "management",
     index: "01",
     label: "Management & Analysis",
-    description: "End-to-end delivery discipline across enterprise software lifecycles.",
+    icon: "briefcase",
+    accent: "cyan",
+    description: "Keeping software projects clear, scoped, and moving smoothly from idea to release.",
     items: [
       "Project Management",
       "SDLC",
@@ -211,7 +284,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "technical",
     index: "02",
     label: "Technical & Design Craft",
-    description: "System modeling, interface architecture, and front-end engineering fluency.",
+    icon: "code",
+    accent: "ember",
+    description: "Modeling data and workflows, designing interfaces, and working comfortably in code.",
     items: [
       "Motion & UI/UX Design",
       "UML Diagram",
@@ -227,7 +302,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "software",
     index: "03",
     label: "Software & Production Suite",
-    description: "Daily tools powering system specs, interface prototypes, and frame-by-frame animation.",
+    icon: "sliders",
+    accent: "gold",
+    description: "The tools I open every day for documentation, UI prototypes, and video production.",
     items: [
       "Figma",
       "Notion",
@@ -247,7 +324,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "languages",
     index: "04",
     label: "Languages",
-    description: "Working fluently across local enterprise teams and international creative commissions.",
+    icon: "globe",
+    accent: "emerald",
+    description: "Communicating with local enterprise teams and international freelance clients.",
     items: ["Indonesian (Native)", "English (Intermediate)"],
   },
 ];

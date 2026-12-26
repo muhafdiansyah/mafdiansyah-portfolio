@@ -5,10 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import {
+  BehanceIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  VGenIcon,
+  WhatsAppIcon,
+  XTwitterIcon,
+} from "@/components/BrandIcons";
 
 export function Footer() {
   const pathname = usePathname();
   const isLightPage = pathname?.startsWith("/projects/uiux");
+
+  const channels = [
+    { ...PROFILE.contacts.linkedin, Icon: LinkedInIcon },
+    { ...PROFILE.contacts.whatsapp, Icon: WhatsAppIcon },
+    { ...PROFILE.contacts.instagram, Icon: InstagramIcon },
+    { ...PROFILE.contacts.vgen, Icon: VGenIcon },
+    { ...PROFILE.contacts.x, Icon: XTwitterIcon },
+    { ...PROFILE.contacts.behance, Icon: BehanceIcon },
+  ];
 
   return (
     <footer
@@ -22,7 +39,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-current/10">
           <div className="md:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E85D3F] mb-3">
-              Personal Digital Monograph
+              Personal Portfolio
             </p>
             <p className="font-display text-2xl font-semibold tracking-tight">
               {PROFILE.name}
@@ -33,7 +50,7 @@ export function Footer() {
               }`}
             >
               System Analysis &amp; Project Management, Motion Design &amp; Video Editing
-              (RayquazaMV), and UI/UX Design — Yogyakarta, Indonesia.
+              (RayquazaMV), and UI/UX Design — based in Yogyakarta, Indonesia.
             </p>
           </div>
 
@@ -86,24 +103,18 @@ export function Footer() {
             >
               Channels
             </p>
-            <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
-              {[
-                PROFILE.contacts.linkedin,
-                PROFILE.contacts.whatsapp,
-                PROFILE.contacts.instagram,
-                PROFILE.contacts.vgen,
-                PROFILE.contacts.x,
-                PROFILE.contacts.behance,
-              ].map((item) => (
+            <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-sm">
+              {channels.map(({ label, url, Icon }) => (
                 <a
-                  key={item.label}
-                  href={item.url}
+                  key={label}
+                  href={url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#E85D3F] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#E85D3F] transition-colors"
                 >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <Icon className="w-4 h-4 opacity-75 shrink-0" />
+                  <span>{label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-50" />
                 </a>
               ))}
             </div>
@@ -116,7 +127,7 @@ export function Footer() {
           }`}
         >
           <span>© {new Date().getFullYear()} Muhammad Afdiansyah</span>
-          <span>Systems · Motion · Interface</span>
+          <span>Systems · Motion · UI/UX</span>
         </div>
       </div>
     </footer>

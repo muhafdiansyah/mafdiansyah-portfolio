@@ -19,8 +19,7 @@ const PORTFOLIO_ITEMS = [
   {
     href: "/projects/it",
     title: "System Analysis & Project Management",
-    subtitle: "7 enterprise software case studies · QUICK Traktor",
-    badge: "Primary · 01",
+    subtitle: "7 enterprise case studies · QUICK Traktor",
     tier: "primary" as const,
     icon: Compass,
     accent: "text-[#62C5D8] border-[#62C5D8]/35 bg-[#62C5D8]/12",
@@ -28,8 +27,7 @@ const PORTFOLIO_ITEMS = [
   {
     href: "/projects/motion",
     title: "Motion Design & Video Editing",
-    subtitle: "RayquazaMV · 9 reels, Hololive & VGen Studio",
-    badge: "Primary · 02",
+    subtitle: "RayquazaMV · 9 reels, pricing & commissions",
     tier: "primary" as const,
     icon: Film,
     accent: "text-[#E85D3F] border-[#E85D3F]/35 bg-[#E85D3F]/12",
@@ -37,27 +35,30 @@ const PORTFOLIO_ITEMS = [
   {
     href: "/projects/uiux",
     title: "UI/UX Design Archive",
-    subtitle: "7 published Behance UI explorations",
-    badge: "Supporting · 03",
+    subtitle: "7 published Behance UI projects",
     tier: "supporting" as const,
     icon: Layers,
     accent: "text-[#A19C92] border-[#F4F1EA]/18 bg-[#F4F1EA]/6",
   },
 ];
 
-const HOME_ANCHORS = [
-  { href: "/#experience", label: "Experience" },
-  { href: "/#education", label: "Education" },
-  { href: "/#skills", label: "Skills" },
-];
+const HOME_SECTIONS = [
+  { id: "experience", href: "/#experience", label: "Experience" },
+  { id: "education", href: "/#education", label: "Education" },
+  { id: "skills", href: "/#skills", label: "Skills" },
+] as const;
+
+type NavKey = "overview" | "portfolios" | "experience" | "education" | "skills";
 
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeHomeSection, setActiveHomeSection] = useState<NavKey>("overview");
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
+  const isHomePage = pathname === "/";
   const isLightPage = pathname?.startsWith("/projects/uiux");
   const isProjectsRoute = pathname?.startsWith("/projects/");
 
@@ -68,12 +69,38 @@ export function Navbar() {
     restDelta: 0.001,
   });
 
+  // Scroll-spy for active navigation pill on the homepage
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const updateActive = () => {
+      setScrolled(window.scrollY > 24);
+      if (!isHomePage) return;
+
+      const marker = window.scrollY + window.innerHeight * 0.32;
+      const sections: { key: NavKey; el: HTMLElement | null }[] = [
+        { key: "experience", el: document.getElementById("experience") },
+        { key: "education", el: document.getElementById("education") },
+        { key: "portfolios", el: document.getElementById("projects") },
+        { key: "skills", el: document.getElementById("skills") },
+        { key: "skills", el: document.getElementById("contact") },
+      ];
+
+      let current: NavKey = "overview";
+      for (const s of sections) {
+        if (s.el && marker >= s.el.offsetTop) {
+          current = s.key;
+        }
+      }
+      setActiveHomeSection(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, [isHomePage]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -103,10 +130,32 @@ export function Navbar() {
     };
   }, []);
 
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname?.startsWith(href);
-  };
+  const currentPill: NavKey = isProjectsRoute
+    ? "portfolios"
+    : isHomePage
+      ? activeHomeSection
+      : "overview";
+
+  const isRouteActive = (href: string) => pathname?.startsWith(href);
+
+  const renderPillBg = () => (
+    <motion.span
+      layoutId="activeNavPill"
+      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+      className={`absolute inset-0 rounded-full ${
+        isLightPage ? "bg-[#121215]" : "bg-[#F4F1EA]"
+      }`}
+    />
+  );
+
+  const pillTextClass = (active: boolean) =>
+    active
+      ? isLightPage
+        ? "text-[#F3EFE7]"
+        : "text-[#0A0A0C]"
+      : isLightPage
+        ? "text-[#5A564E] hover:text-[#121215]"
+        : "text-[#A19C92] hover:text-[#F4F1EA]";
 
   return (
     <>
@@ -114,7 +163,7 @@ export function Navbar() {
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
           scrolled
             ? isLightPage
-              ? "bg-[#F3EFE7]/90 backdrop-blur-xl border-b border-[#121215]/10 shadow-[0_8px_32px_rgba(18,18,21,0.06)]"
+              ? "bg-[#F3EFE7]/92 backdrop-blur-xl border-b border-[#121215]/10 shadow-[0_8px_32px_rgba(18,18,21,0.06)]"
               : "bg-[#0A0A0C]/88 backdrop-blur-xl border-b border-[#F4F1EA]/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
             : "bg-transparent"
         }`}
@@ -137,7 +186,7 @@ export function Navbar() {
             </span>
             <div className="hidden sm:flex flex-col leading-none">
               <span
-                className={`font-display text-sm font-semibold tracking-tight transition-colors ${
+                className={`font-display text-sm font-semibold tracking-tight ${
                   isLightPage ? "text-[#121215]" : "text-[#F4F1EA]"
                 }`}
               >
@@ -153,7 +202,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation with Portfolios Dropdown Menu */}
+          {/* Desktop Navigation with Live Scroll-Spy & Portfolios Dropdown */}
           <nav
             aria-label="Primary"
             className={`hidden md:flex items-center gap-1 rounded-full border p-1 ${
@@ -164,27 +213,38 @@ export function Navbar() {
           >
             <Link
               href="/"
-              className={`relative px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${
-                isActive("/")
-                  ? isLightPage
-                    ? "text-[#F3EFE7]"
-                    : "text-[#0A0A0C]"
-                  : isLightPage
-                    ? "text-[#5A564E] hover:text-[#121215]"
-                    : "text-[#A19C92] hover:text-[#F4F1EA]"
-              }`}
+              onClick={() => {
+                if (isHomePage) {
+                  const lenis = (
+                    window as unknown as { __lenis?: { scrollTo: (v: number) => void } }
+                  ).__lenis;
+                  if (lenis) lenis.scrollTo(0);
+                  else window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+              className={`relative px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                currentPill === "overview"
+              )}`}
             >
-              {isActive("/") && (
-                <motion.span
-                  layoutId="activeNavPill"
-                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  className={`absolute inset-0 rounded-full ${
-                    isLightPage ? "bg-[#121215]" : "bg-[#F4F1EA]"
-                  }`}
-                />
-              )}
+              {currentPill === "overview" && renderPillBg()}
               <span className="relative z-10">Overview</span>
             </Link>
+
+            {HOME_SECTIONS.slice(0, 2).map((item) => {
+              const active = currentPill === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                    active
+                  )}`}
+                >
+                  {active && renderPillBg()}
+                  <span className="relative z-10">{item.label}</span>
+                </Link>
+              );
+            })}
 
             {/* Portfolios Dropdown Trigger */}
             <div
@@ -198,25 +258,11 @@ export function Navbar() {
                 onClick={() => setDropdownOpen((v) => !v)}
                 aria-expanded={dropdownOpen}
                 aria-haspopup="menu"
-                className={`relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${
-                  isProjectsRoute
-                    ? isLightPage
-                      ? "text-[#F3EFE7]"
-                      : "text-[#0A0A0C]"
-                    : isLightPage
-                      ? "text-[#5A564E] hover:text-[#121215]"
-                      : "text-[#A19C92] hover:text-[#F4F1EA]"
-                }`}
+                className={`relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                  currentPill === "portfolios"
+                )}`}
               >
-                {isProjectsRoute && (
-                  <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className={`absolute inset-0 rounded-full ${
-                      isLightPage ? "bg-[#121215]" : "bg-[#F4F1EA]"
-                    }`}
-                  />
-                )}
+                {currentPill === "portfolios" && renderPillBg()}
                 <span className="relative z-10">Portfolios</span>
                 <ChevronDown
                   className={`relative z-10 w-3.5 h-3.5 transition-transform duration-300 ${
@@ -225,7 +271,6 @@ export function Navbar() {
                 />
               </button>
 
-              {/* Editorial Dropdown Menu */}
               <AnimatePresence>
                 {dropdownOpen && (
                   <motion.div
@@ -249,17 +294,17 @@ export function Navbar() {
                             isLightPage ? "text-[#5A564E]" : "text-[#A19C92]"
                           }`}
                         >
-                          Select Domain
+                          Select Portfolio
                         </span>
                         <span className="font-mono text-[10px] text-[#E85D3F]">
-                          2 Core · 1 Supporting
+                          2 Main · 1 Supporting
                         </span>
                       </div>
 
                       <div className="space-y-1">
                         {PORTFOLIO_ITEMS.map((item) => {
                           const Icon = item.icon;
-                          const active = isActive(item.href);
+                          const active = isRouteActive(item.href);
                           const isSupporting = item.tier === "supporting";
 
                           return (
@@ -327,20 +372,22 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Quick Section Links */}
-            {HOME_ANCHORS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${
-                  isLightPage
-                    ? "text-[#5A564E] hover:text-[#121215]"
-                    : "text-[#A19C92] hover:text-[#F4F1EA]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {/* Skills anchor */}
+            {HOME_SECTIONS.slice(2).map((item) => {
+              const active = currentPill === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                    active
+                  )}`}
+                >
+                  {active && renderPillBg()}
+                  <span className="relative z-10">{item.label}</span>
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Magnetic CTA & Mobile Menu Button */}
@@ -384,7 +431,7 @@ export function Navbar() {
         />
       </header>
 
-      {/* Mobile Full-Screen Editorial Drawer */}
+      {/* Mobile Full-Screen Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -401,7 +448,10 @@ export function Navbar() {
                 { href: "/projects/motion", label: "Motion Design & Video Editing" },
                 { href: "/projects/uiux", label: "UI/UX Design" },
               ].map((item, idx) => {
-                const active = isActive(item.href);
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname?.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
