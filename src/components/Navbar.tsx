@@ -19,7 +19,7 @@ const PORTFOLIO_ITEMS = [
   {
     href: "/projects/it",
     title: "System Analysis & Project Management",
-    subtitle: "7 enterprise case studies · QUICK Traktor",
+    subtitle: "Enterprise case studies · QUICK Traktor",
     tier: "primary" as const,
     icon: Compass,
     accent: "text-[#62C5D8] border-[#62C5D8]/35 bg-[#62C5D8]/12",
@@ -27,7 +27,7 @@ const PORTFOLIO_ITEMS = [
   {
     href: "/projects/motion",
     title: "Motion Design & Video Editing",
-    subtitle: "RayquazaMV · 9 reels, pricing & commissions",
+    subtitle: "RayquazaMV · reels, pricing & commissions",
     tier: "primary" as const,
     icon: Film,
     accent: "text-[#E85D3F] border-[#E85D3F]/35 bg-[#E85D3F]/12",
@@ -35,7 +35,7 @@ const PORTFOLIO_ITEMS = [
   {
     href: "/projects/uiux",
     title: "UI/UX Design Archive",
-    subtitle: "7 published Behance UI projects",
+    subtitle: "Published Behance UI projects",
     tier: "supporting" as const,
     icon: Layers,
     accent: "text-[#A19C92] border-[#F4F1EA]/18 bg-[#F4F1EA]/6",
@@ -69,13 +69,15 @@ export function Navbar() {
     restDelta: 0.001,
   });
 
-  // Scroll-spy for active navigation pill on the homepage
+  // Scroll-spy for active navigation pill on the homepage (viewport-relative)
   useEffect(() => {
+    let rafId = 0;
+
     const updateActive = () => {
       setScrolled(window.scrollY > 24);
       if (!isHomePage) return;
 
-      const marker = window.scrollY + window.innerHeight * 0.32;
+      const threshold = Math.min(260, window.innerHeight * 0.32);
       const sections: { key: NavKey; el: HTMLElement | null }[] = [
         { key: "experience", el: document.getElementById("experience") },
         { key: "education", el: document.getElementById("education") },
@@ -86,19 +88,25 @@ export function Navbar() {
 
       let current: NavKey = "overview";
       for (const s of sections) {
-        if (s.el && marker >= s.el.offsetTop) {
+        if (s.el && s.el.getBoundingClientRect().top <= threshold) {
           current = s.key;
         }
       }
       setActiveHomeSection(current);
     };
 
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActive);
+    };
+
     updateActive();
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("resize", updateActive, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateActive);
-      window.removeEventListener("resize", updateActive);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [isHomePage]);
 

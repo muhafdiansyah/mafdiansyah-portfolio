@@ -21,14 +21,12 @@ import {
   ShieldAlert,
   Sparkles,
   Star,
-  Tv,
 } from "lucide-react";
 import {
   COMMISSION_SERVICES,
   MOTION_STUDIO,
   MOTION_VIDEOS,
   type CommissionService,
-  type MotionVideoWork,
 } from "@/data/motionProjects";
 import { PROFILE } from "@/data/profile";
 import { FadeUp, MaskedLine } from "@/components/MotionPrimitives";
@@ -129,22 +127,12 @@ const TIER_ACCENTS: Record<
 };
 
 export function MotionPortfolioClient() {
-  const [featuredVideo, setFeaturedVideo] = useState<MotionVideoWork>(
-    MOTION_VIDEOS[0]
-  );
+  const featuredVideo = MOTION_VIDEOS[0];
   const [inlinePlayingIds, setInlinePlayingIds] = useState<Record<string, boolean>>({});
   const [copiedDiscord, setCopiedDiscord] = useState(false);
 
   const handleInlinePlay = (id: string) => {
     setInlinePlayingIds((prev) => ({ ...prev, [id]: true }));
-  };
-
-  const handleLoadInStage = (video: MotionVideoWork) => {
-    setFeaturedVideo(video);
-    const stageEl = document.getElementById("screening-stage");
-    if (stageEl) {
-      stageEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
   };
 
   const handleCopyDiscord = async () => {
@@ -353,7 +341,7 @@ export function MotionPortfolioClient() {
                 </h2>
               </div>
               <p className="text-xs text-[#A19C92]">
-                Click play on any card, or load it into the featured player above.
+                Click play on any card to watch inline, or open the original video on YouTube.
               </p>
             </div>
           </FadeUp>
@@ -362,17 +350,12 @@ export function MotionPortfolioClient() {
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {MOTION_VIDEOS.map((video, idx) => {
               const isPlayingInline = Boolean(inlinePlayingIds[video.id]);
-              const isInStage = featuredVideo.id === video.id;
 
               return (
                 <FadeUp key={video.id} delay={(idx % 3) * 0.05}>
                   <SpotlightCard
                     spotlightColor="rgba(232, 93, 63, 0.14)"
-                    className={`h-full rounded-2xl border transition-all duration-300 ${
-                      isInStage
-                        ? "border-[#E85D3F]/65 bg-[#120E0F]"
-                        : "border-[#F4F1EA]/12 bg-[#0E0D11] hover:border-[#F4F1EA]/28"
-                    }`}
+                    className="h-full rounded-2xl border border-[#F4F1EA]/12 bg-[#0E0D11] hover:border-[#F4F1EA]/28 transition-all duration-300"
                   >
                     <article className="group h-full flex flex-col justify-between">
                       <div className="relative aspect-video w-full bg-black overflow-hidden">
@@ -422,23 +405,14 @@ export function MotionPortfolioClient() {
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-[#F4F1EA]/10 flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handleLoadInStage(video)}
-                            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#FF856B] hover:text-[#F4F1EA] transition-colors"
-                          >
-                            <Tv className="w-3 h-3" />
-                            <span>{isInStage ? "In Stage" : "Load Featured"}</span>
-                          </button>
-
+                        <div className="pt-2.5 border-t border-[#F4F1EA]/10 flex items-center justify-end">
                           <a
                             href={video.watchUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-[10px] text-[#A19C92] hover:text-[#F4F1EA] transition-colors"
+                            className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#A19C92] hover:text-[#FF856B] transition-colors"
                           >
-                            <span>YouTube</span>
+                            <span>Watch on YouTube</span>
                             <ArrowUpRight className="w-3 h-3" />
                           </a>
                         </div>

@@ -132,7 +132,7 @@ export const EXPERIENCES: ExperienceItem[] = [
         icon: "zap",
       },
       {
-        value: "200",
+        value: "200+",
         label: "Web & Android UI variants",
         accent: "violet",
         icon: "layers",
@@ -144,13 +144,13 @@ export const EXPERIENCES: ExperienceItem[] = [
         icon: "sparkles",
       },
       {
-        value: "50",
+        value: "50+",
         label: "System modifications done",
         accent: "gold",
         icon: "wrench",
       },
       {
-        value: "50",
+        value: "50+",
         label: "Bugs & errors fixed",
         accent: "ember",
         icon: "shield",

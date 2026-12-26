@@ -98,7 +98,7 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     ],
     impactMetrics: [
       { value: "130+", label: "Web UI Variants", accent: "cyan" },
-      { value: "70", label: "Android UI Variants", accent: "violet" },
+      { value: "70+", label: "Android UI Variants", accent: "violet" },
       { value: "Up to 40%", label: "Faster App Development", accent: "emerald" },
     ],
     tags: ["Design System", "Project Management", "UI Guidelines", "Web & Android"],
@@ -151,7 +151,7 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     impactMetrics: [
       { value: "160+", label: "Active Users", accent: "cyan" },
       { value: "1,200+", label: "Avg. Monthly Accesses", accent: "gold" },
-      { value: "60", label: "Mods & Bug Fixes", accent: "emerald" },
+      { value: "60+", label: "Mods & Bug Fixes", accent: "emerald" },
     ],
     tags: ["Web ERP", "System Analysis", "Rebranding", "Responsive UI"],
     placeholders: [
@@ -202,7 +202,7 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     impactMetrics: [
       { value: "7", label: "Android Core Modules", accent: "cyan" },
       { value: "3", label: "Main Mobile Views", accent: "violet" },
-      { value: "4 + 2", label: "Mods & Bug Fixes", accent: "emerald" },
+      { value: "6", label: "Mods & Bug Fixes", accent: "emerald" },
     ],
     tags: ["Android ERP", "Mobile Architecture", "UI/UX Flow", "Project Management"],
     placeholders: [
@@ -251,8 +251,8 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
       "10+ bug and error fix orders resolved.",
     ],
     impactMetrics: [
-      { value: "4", label: "New Feature Orders", accent: "cyan" },
-      { value: "20", label: "Workflow Modifications", accent: "gold" },
+      { value: "4", label: "New Features", accent: "cyan" },
+      { value: "20+", label: "Workflow Modifications", accent: "gold" },
       { value: "10+", label: "Bug & Error Fixes", accent: "ember" },
     ],
     tags: ["System Analysis", "ERD & Flowchart", "Order Management", "Dashboards"],

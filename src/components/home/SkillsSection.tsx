@@ -139,25 +139,22 @@ export function SkillsSection() {
                 >
                   <div className="h-full flex flex-col justify-between gap-6">
                     <div>
-                      <div className="flex items-center justify-between gap-3 mb-4">
-                        <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3.5 min-w-0">
                           <span
-                            className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accent.iconWrap} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${accent.iconWrap} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
                           >
                             <Icon className="w-5 h-5" />
                           </span>
-                          <span className={`font-mono text-xs ${accent.index}`}>
-                            {group.index}
-                          </span>
+                          <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F1EA] leading-tight">
+                            {group.label}
+                          </h3>
                         </div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#69655E]">
-                          {group.items.length} Items
+                        <span className={`font-mono text-[11px] shrink-0 ${accent.index}`}>
+                          {group.index}
                         </span>
                       </div>
-                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F4F1EA]">
-                        {group.label}
-                      </h3>
-                      <p className="mt-2 text-sm text-[#A19C92] leading-relaxed">
+                      <p className="mt-3 text-sm text-[#A19C92] leading-relaxed">
                         {group.description}
                       </p>
                     </div>

@@ -71,26 +71,45 @@ export function ITPortfolioClient() {
     slotIdx: number;
   } | null>(null);
 
-  // Live Scroll-Spy for the sticky Case Study Index
+  // Live Scroll-Spy for the sticky Case Study Index (viewport-relative so nested wrappers never break offsetTop)
   useEffect(() => {
-    const handleScroll = () => {
-      const marker = window.scrollY + window.innerHeight * 0.34;
+    let rafId = 0;
+
+    const computeActive = () => {
+      const threshold = Math.min(260, window.innerHeight * 0.34);
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 60;
+
+      if (nearBottom) {
+        setActiveIndex(IT_PROJECTS.length - 1);
+        return;
+      }
+
       let currentIdx = 0;
-      IT_PROJECTS.forEach((project, idx) => {
-        const el = document.getElementById(project.slug);
-        if (el && marker >= el.offsetTop) {
+      for (let idx = 0; idx < IT_PROJECTS.length; idx++) {
+        const el = document.getElementById(IT_PROJECTS[idx].slug);
+        if (!el) continue;
+        const { top } = el.getBoundingClientRect();
+        if (top <= threshold) {
           currentIdx = idx;
         }
-      });
+      }
       setActiveIndex(currentIdx);
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(computeActive);
+    };
+
+    computeActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
