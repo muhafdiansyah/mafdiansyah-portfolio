@@ -91,14 +91,14 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
       "Reviewed built components with developers to make sure they matched the spec.",
     ],
     deliverables: [
-      "132 Web UI component variants (inputs, tables, cards, buttons, alerts, banners, etc.).",
-      "66 Android UI component variants aligned with the Web design language.",
+      "130+ Web UI component variants (inputs, tables, cards, buttons, alerts, banners, etc.).",
+      "70 Android UI component variants aligned with the Web design language.",
       "UI/UX standardization guidelines and usage documentation.",
       "Up to 40% faster application development.",
     ],
     impactMetrics: [
-      { value: "132", label: "Web UI Variants", accent: "cyan" },
-      { value: "66", label: "Android UI Variants", accent: "violet" },
+      { value: "130+", label: "Web UI Variants", accent: "cyan" },
+      { value: "70", label: "Android UI Variants", accent: "violet" },
       { value: "Up to 40%", label: "Faster App Development", accent: "emerald" },
     ],
     tags: ["Design System", "Project Management", "UI Guidelines", "Web & Android"],
@@ -146,12 +146,12 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
       "Rebranded system used by 160+ staff with 1,200+ average monthly accesses.",
       "5 new features: face login, profile, landing page, real-time notifications, and updates.",
       "Logo & responsive UI refresh across 4 main views (login, landing, home, profile).",
-      "28 system modifications and 29 bug/error fixes completed.",
+      "30 system modifications and 30 bug/error fixes completed.",
     ],
     impactMetrics: [
       { value: "160+", label: "Active Users", accent: "cyan" },
       { value: "1,200+", label: "Avg. Monthly Accesses", accent: "gold" },
-      { value: "5 + 28 + 29", label: "Features · Mods · Fixes", accent: "emerald" },
+      { value: "60", label: "Mods & Bug Fixes", accent: "emerald" },
     ],
     tags: ["Web ERP", "System Analysis", "Rebranding", "Responsive UI"],
     placeholders: [
@@ -247,13 +247,13 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     ],
     deliverables: [
       "4 new feature orders: evaluation feature, reject dashboard, project WIP dashboard, and standard order time settings.",
-      "16 system modification orders improving workflows and usability.",
-      "14 bug and error fix orders resolved.",
+      "20 system modification orders improving workflows and usability.",
+      "10+ bug and error fix orders resolved.",
     ],
     impactMetrics: [
       { value: "4", label: "New Feature Orders", accent: "cyan" },
-      { value: "16", label: "Workflow Modifications", accent: "gold" },
-      { value: "14", label: "Bug & Error Fixes", accent: "ember" },
+      { value: "20", label: "Workflow Modifications", accent: "gold" },
+      { value: "10+", label: "Bug & Error Fixes", accent: "ember" },
     ],
     tags: ["System Analysis", "ERD & Flowchart", "Order Management", "Dashboards"],
     placeholders: [
@@ -396,11 +396,11 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
       "Designed the full UI/UX structure across menus and pages.",
     ],
     deliverables: [
-      "Complete system UI/UX design covering 2 main menus and 11 page screens.",
+      "Complete system UI/UX design covering 2 main menus and 10+ page screens.",
     ],
     impactMetrics: [
       { value: "2 Menus", label: "Core Navigation Areas", accent: "cyan" },
-      { value: "11", label: "Designed Page Screens", accent: "violet" },
+      { value: "10+", label: "Designed Page Screens", accent: "violet" },
       { value: "Staff-Wide", label: "Kaizen Scope", accent: "gold" },
     ],
     tags: ["Information Architecture", "System Design", "UI/UX Blueprint", "Kaizen"],

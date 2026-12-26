@@ -65,7 +65,7 @@ export const MOTION_STUDIO = {
     },
     {
       title: "Rush Deadline Fee",
-      detail: "Projects needed in less than 20 days carry an additional rush fee of 20% – 40% of the project total.",
+      detail: "Projects needed in less than the standard days carry an additional rush fee of 20% – 40% of the project total.",
     },
     {
       title: "SFW Projects Only",

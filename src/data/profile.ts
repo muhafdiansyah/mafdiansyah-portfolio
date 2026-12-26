@@ -12,7 +12,8 @@ export interface MetricHighlight {
     | "film"
     | "eye"
     | "star"
-    | "globe";
+    | "globe"
+    | "clock";
 }
 
 export interface ExperienceItem {
@@ -131,31 +132,25 @@ export const EXPERIENCES: ExperienceItem[] = [
         icon: "zap",
       },
       {
-        value: "198",
+        value: "200",
         label: "Web & Android UI variants",
         accent: "violet",
         icon: "layers",
       },
       {
-        value: "13+",
+        value: "10+",
         label: "New features shipped",
         accent: "emerald",
         icon: "sparkles",
       },
       {
-        value: "48",
+        value: "50",
         label: "System modifications done",
         accent: "gold",
         icon: "wrench",
       },
       {
-        value: "7",
-        label: "Core Android modules built",
-        accent: "cyan",
-        icon: "smartphone",
-      },
-      {
-        value: "45",
+        value: "50",
         label: "Bugs & errors fixed",
         accent: "ember",
         icon: "shield",
@@ -201,6 +196,12 @@ export const EXPERIENCES: ExperienceItem[] = [
         label: "Indie & agency clients",
         accent: "cyan",
         icon: "globe",
+      },
+      {
+        value: "5+ Years",
+        label: "With creative software",
+        accent: "violet",
+        icon: "clock",
       },
     ],
   },

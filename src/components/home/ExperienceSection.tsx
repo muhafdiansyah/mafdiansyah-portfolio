@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Briefcase,
   ChevronDown,
+  Clock,
   Eye,
   Film,
   Globe,
@@ -32,6 +33,7 @@ const METRIC_ICONS: Record<MetricHighlight["icon"], React.ComponentType<{ classN
   eye: Eye,
   star: Star,
   globe: Globe,
+  clock: Clock,
 };
 
 const METRIC_STYLES: Record<
@@ -194,32 +196,32 @@ export function ExperienceSection() {
                           </p>
 
                           {/* Vivid Icon-Backed Key Indicator Grid with Hover Animations */}
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
                             {exp.metrics.map((metric) => {
                               const Icon = METRIC_ICONS[metric.icon];
                               const style = METRIC_STYLES[metric.accent];
                               return (
                                 <motion.div
                                   key={metric.label}
-                                  whileHover={{ y: -4, scale: 1.02 }}
+                                  whileHover={{ y: -3, scale: 1.015 }}
                                   transition={{ type: "spring", stiffness: 360, damping: 22 }}
-                                  className={`group rounded-xl border ${style.border} ${style.bg} px-4 py-3.5 transition-colors`}
+                                  className={`group rounded-xl border ${style.border} ${style.bg} px-3.5 py-3 flex items-center gap-3 transition-colors`}
                                 >
-                                  <div className="flex items-center justify-between gap-2 mb-2">
-                                    <span
-                                      className={`flex h-7 w-7 items-center justify-center rounded-lg ${style.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
-                                    >
-                                      <Icon className="w-3.5 h-3.5" />
-                                    </span>
-                                  </div>
-                                  <p
-                                    className={`font-display text-xl sm:text-2xl font-bold tracking-tight ${style.value}`}
+                                  <span
+                                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${style.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
                                   >
-                                    {metric.value}
-                                  </p>
-                                  <p className="text-[11px] text-[#C8C3B8] mt-0.5 leading-snug">
-                                    {metric.label}
-                                  </p>
+                                    <Icon className="w-4 h-4" />
+                                  </span>
+                                  <div className="min-w-0">
+                                    <p
+                                      className={`font-display text-lg sm:text-xl font-bold leading-tight tracking-tight ${style.value}`}
+                                    >
+                                      {metric.value}
+                                    </p>
+                                    <p className="text-[11px] text-[#C8C3B8] mt-0.5 leading-snug">
+                                      {metric.label}
+                                    </p>
+                                  </div>
                                 </motion.div>
                               );
                             })}

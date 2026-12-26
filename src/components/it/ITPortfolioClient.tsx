@@ -333,19 +333,23 @@ export function ITPortfolioClient() {
                                 key={metric.label}
                                 whileHover={{ y: -3, scale: 1.015 }}
                                 transition={{ type: "spring", stiffness: 360, damping: 22 }}
-                                className={`rounded-xl border ${style.border} ${style.bg} px-4 py-3 transition-colors`}
+                                className={`group rounded-xl border ${style.border} ${style.bg} px-3.5 py-2.5 flex items-center gap-3 transition-colors`}
                               >
-                                <div className="flex items-center justify-between gap-2">
+                                <span
+                                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F4F1EA]/6 ${style.value} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
+                                >
+                                  <TrendingUp className="w-4 h-4" />
+                                </span>
+                                <div className="min-w-0">
                                   <p
-                                    className={`font-display text-lg sm:text-xl font-bold ${style.value}`}
+                                    className={`font-display text-lg font-bold leading-tight ${style.value}`}
                                   >
                                     {metric.value}
                                   </p>
-                                  <TrendingUp className={`w-3.5 h-3.5 opacity-70 ${style.value}`} />
+                                  <p className="text-[11px] text-[#C8C3B8] mt-0.5 leading-snug">
+                                    {metric.label}
+                                  </p>
                                 </div>
-                                <p className="text-[11px] text-[#C8C3B8] mt-0.5">
-                                  {metric.label}
-                                </p>
                               </motion.div>
                             );
                           })}

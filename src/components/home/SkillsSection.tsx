@@ -5,6 +5,7 @@ import { Briefcase, Code2, Globe, Sliders } from "lucide-react";
 import { SKILL_GROUPS, type SkillGroup } from "@/data/profile";
 import { FadeUp, SectionHeading } from "@/components/MotionPrimitives";
 import { SpotlightCard } from "@/components/effects/SpotlightCard";
+import { ToolBadgeIcon } from "@/components/ToolIcons";
 
 const MARQUEE_ROW_1 = [
   "Project Management",
@@ -165,9 +166,10 @@ export function SkillsSection() {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-lg border border-[#F4F1EA]/14 bg-[#0A0A0C]/80 px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#E8E4DC] transition-all duration-200 hover:border-[#E85D3F]/60 hover:text-[#F4F1EA] hover:-translate-y-0.5"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#F4F1EA]/14 bg-[#0A0A0C]/85 px-3 py-2 text-xs sm:text-[13px] font-medium text-[#E8E4DC] transition-all duration-200 hover:border-[#E85D3F]/60 hover:text-[#F4F1EA] hover:-translate-y-0.5"
                         >
-                          {item}
+                          <ToolBadgeIcon name={item} className="w-4 h-4 shrink-0" />
+                          <span>{item}</span>
                         </span>
                       ))}
                     </div>

@@ -62,47 +62,41 @@ export function EducationSection() {
                   </p>
 
                   {/* Highly Noticeable Study Period & GPA Highlight Boxes */}
-                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <motion.div
                       whileHover={{ y: -3, scale: 1.015 }}
                       transition={{ type: "spring", stiffness: 360, damping: 22 }}
-                      className="group rounded-xl border border-[#62C5D8]/45 bg-gradient-to-br from-[#62C5D8]/16 via-[#0C1318] to-[#0A0A0C] p-4 shadow-[0_8px_28px_-14px_rgba(98,197,216,0.45)]"
+                      className="group rounded-xl border border-[#62C5D8]/45 bg-gradient-to-br from-[#62C5D8]/16 via-[#0C1318] to-[#0A0A0C] px-4 py-3.5 flex items-center gap-3.5 shadow-[0_8px_28px_-14px_rgba(98,197,216,0.45)]"
                     >
-                      <div className="flex items-center gap-2 text-[#7CE0F3] mb-1.5">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#62C5D8]/20 transition-transform duration-300 group-hover:scale-110">
-                          <CalendarRange className="w-4 h-4" />
-                        </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#62C5D8]/20 text-[#7CE0F3] transition-transform duration-300 group-hover:scale-110">
+                        <CalendarRange className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7CE0F3]">
                           Study Period
-                        </span>
+                        </p>
+                        <p className="font-display text-base sm:text-lg font-bold text-[#F4F1EA] leading-tight mt-0.5">
+                          {EDUCATION.enrolled} — {EDUCATION.graduated}
+                        </p>
                       </div>
-                      <p className="font-display text-lg sm:text-xl font-bold text-[#F4F1EA]">
-                        {EDUCATION.enrolled} — {EDUCATION.graduated}
-                      </p>
-                      <p className="text-[11px] text-[#A19C92] mt-0.5">
-                        Registered Aug 2019 · Graduated Nov 2023
-                      </p>
                     </motion.div>
 
                     <motion.div
                       whileHover={{ y: -3, scale: 1.015 }}
                       transition={{ type: "spring", stiffness: 360, damping: 22 }}
-                      className="group rounded-xl border border-[#E5B869]/50 bg-gradient-to-br from-[#E5B869]/18 via-[#17120A] to-[#0A0A0C] p-4 shadow-[0_8px_28px_-14px_rgba(229,184,105,0.45)]"
+                      className="group rounded-xl border border-[#E5B869]/50 bg-gradient-to-br from-[#E5B869]/18 via-[#17120A] to-[#0A0A0C] px-4 py-3.5 flex items-center gap-3.5 shadow-[0_8px_28px_-14px_rgba(229,184,105,0.45)]"
                     >
-                      <div className="flex items-center gap-2 text-[#FAD68F] mb-1.5">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E5B869]/22 transition-transform duration-300 group-hover:scale-110">
-                          <Trophy className="w-4 h-4" />
-                        </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
-                          Academic Honor
-                        </span>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E5B869]/22 text-[#FAD68F] transition-transform duration-300 group-hover:scale-110">
+                        <Trophy className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FAD68F]">
+                          {EDUCATION.honor}
+                        </p>
+                        <p className="font-display text-lg sm:text-xl font-bold text-[#FAD68F] leading-tight mt-0.5">
+                          GPA {EDUCATION.gpa}
+                        </p>
                       </div>
-                      <p className="font-display text-xl sm:text-2xl font-bold text-[#FAD68F]">
-                        GPA {EDUCATION.gpa}
-                      </p>
-                      <p className="text-[11px] font-medium text-[#E8E4DC] mt-0.5">
-                        {EDUCATION.honor}
-                      </p>
                     </motion.div>
                   </div>
 

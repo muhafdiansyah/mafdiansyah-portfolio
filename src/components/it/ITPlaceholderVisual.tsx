@@ -16,7 +16,7 @@ export function BlueprintSchematic({ kind }: { kind: PlaceholderDiagramKind }) {
       return (
         <svg viewBox="0 0 560 280" fill="none" className="w-full h-full" aria-hidden="true">
           <rect x="24" y="24" width="244" height="232" rx="10" stroke="#62C5D8" strokeOpacity="0.45" fill="#62C5D8" fillOpacity="0.05" />
-          <text x="40" y="48" fill="#7CE0F3" fontSize="10" fontFamily="monospace">WEB UI · 132 VARIANTS</text>
+          <text x="40" y="48" fill="#7CE0F3" fontSize="10" fontFamily="monospace">WEB UI · 130+ VARIANTS</text>
           <rect x="40" y="64" width="96" height="32" rx="6" stroke="#F4F1EA" strokeOpacity="0.28" fill="#F4F1EA" fillOpacity="0.04" />
           <rect x="148" y="64" width="104" height="32" rx="6" stroke="#E85D3F" strokeOpacity="0.55" fill="#E85D3F" fillOpacity="0.12" />
           <rect x="40" y="108" width="212" height="58" rx="6" stroke="#F4F1EA" strokeOpacity="0.2" strokeDasharray="4 4" />
@@ -27,7 +27,7 @@ export function BlueprintSchematic({ kind }: { kind: PlaceholderDiagramKind }) {
           <rect x="188" y="180" width="64" height="56" rx="6" stroke="#62C5D8" strokeOpacity="0.45" />
 
           <rect x="292" y="24" width="244" height="232" rx="10" stroke="#F4F1EA" strokeOpacity="0.25" fill="#F4F1EA" fillOpacity="0.02" />
-          <text x="308" y="48" fill="#A19C92" fontSize="10" fontFamily="monospace">ANDROID UI · 66 VARIANTS</text>
+          <text x="308" y="48" fill="#A19C92" fontSize="10" fontFamily="monospace">ANDROID UI · 70 VARIANTS</text>
           <rect x="364" y="68" width="100" height="172" rx="14" stroke="#62C5D8" strokeOpacity="0.55" fill="#090D11" />
           <rect x="378" y="88" width="72" height="22" rx="4" fill="#62C5D8" fillOpacity="0.18" />
           <rect x="378" y="120" width="72" height="44" rx="6" stroke="#F4F1EA" strokeOpacity="0.24" />

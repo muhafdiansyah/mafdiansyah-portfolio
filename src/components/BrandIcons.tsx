@@ -49,9 +49,17 @@ export function DiscordIcon({ className = "w-5 h-5" }: IconProps) {
 
 export function VGenIcon({ className = "w-5 h-5" }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M4 5.5 11.4 19a.7.7 0 0 0 1.2 0L20 5.5" />
-      <path d="M8.5 5.5 12 12l3.5-6.5" />
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      {/* Official VGen smile emblem (matching x.com/_VGen_/photo) */}
+      <circle cx="4.3" cy="12.6" r="1.65" fill="currentColor" />
+      <circle cx="19.7" cy="11.6" r="1.65" fill="currentColor" />
+      <path
+        d="M7.7 13.7C9.4 16.2 11.4 18.2 13.5 18.1C15.5 18 17 16.4 17.1 14.3C17.2 12.4 15.8 11.1 14.2 11.2C12.5 11.3 11.5 12.7 11.9 14.4C12.3 16 14 17.4 16.4 16.9"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

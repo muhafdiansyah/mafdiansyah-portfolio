@@ -72,7 +72,14 @@ const STAT_STYLES = {
 
 const TIER_ACCENTS: Record<
   CommissionService["accent"],
-  { border: string; price: string; turnaround: string; spotlight: string; check: string }
+  {
+    border: string;
+    price: string;
+    turnaround: string;
+    spotlight: string;
+    check: string;
+    sampleBtn: string;
+  }
 > = {
   cyan: {
     border: "border-[#62C5D8]/28 hover:border-[#62C5D8]/70",
@@ -80,6 +87,8 @@ const TIER_ACCENTS: Record<
     turnaround: "border-[#62C5D8]/40 bg-[#62C5D8]/14 text-[#8AE6F7]",
     spotlight: "rgba(98, 197, 216, 0.14)",
     check: "text-[#7CE0F3]",
+    sampleBtn:
+      "border-[#62C5D8]/55 bg-[#62C5D8]/16 text-[#A3EFFC] hover:bg-[#62C5D8] hover:text-[#071014] hover:border-[#62C5D8] shadow-[0_6px_22px_-8px_rgba(98,197,216,0.55)]",
   },
   gold: {
     border: "border-[#E5B869]/32 hover:border-[#E5B869]/75",
@@ -87,6 +96,8 @@ const TIER_ACCENTS: Record<
     turnaround: "border-[#E5B869]/45 bg-[#E5B869]/14 text-[#FAD68F]",
     spotlight: "rgba(229, 184, 105, 0.14)",
     check: "text-[#FAD68F]",
+    sampleBtn:
+      "border-[#E5B869]/60 bg-[#E5B869]/16 text-[#FDE3AE] hover:bg-[#E5B869] hover:text-[#0A0A0C] hover:border-[#E5B869] shadow-[0_6px_22px_-8px_rgba(229,184,105,0.55)]",
   },
   ember: {
     border: "border-[#E85D3F]/50 hover:border-[#E85D3F]/90 shadow-[0_16px_50px_-22px_rgba(232,93,63,0.45)]",
@@ -94,6 +105,8 @@ const TIER_ACCENTS: Record<
     turnaround: "border-[#E85D3F]/50 bg-[#E85D3F]/18 text-[#FF9B85]",
     spotlight: "rgba(232, 93, 63, 0.18)",
     check: "text-[#FF856B]",
+    sampleBtn:
+      "border-[#E85D3F]/70 bg-[#E85D3F]/22 text-[#FFB19F] hover:bg-[#E85D3F] hover:text-[#0A0A0C] hover:border-[#E85D3F] shadow-[0_8px_24px_-8px_rgba(232,93,63,0.65)]",
   },
   violet: {
     border: "border-violet-400/32 hover:border-violet-400/75",
@@ -101,6 +114,8 @@ const TIER_ACCENTS: Record<
     turnaround: "border-violet-400/45 bg-violet-400/14 text-violet-200",
     spotlight: "rgba(167, 139, 250, 0.14)",
     check: "text-violet-300",
+    sampleBtn:
+      "border-violet-400/60 bg-violet-400/18 text-violet-200 hover:bg-violet-400 hover:text-[#0A0A0C] hover:border-violet-400 shadow-[0_6px_22px_-8px_rgba(167,139,250,0.55)]",
   },
   emerald: {
     border: "border-emerald-400/32 hover:border-emerald-400/75",
@@ -108,6 +123,8 @@ const TIER_ACCENTS: Record<
     turnaround: "border-emerald-400/45 bg-emerald-400/14 text-emerald-200",
     spotlight: "rgba(52, 211, 153, 0.14)",
     check: "text-emerald-300",
+    sampleBtn:
+      "border-emerald-400/60 bg-emerald-400/18 text-emerald-200 hover:bg-emerald-400 hover:text-[#0A0A0C] hover:border-emerald-400 shadow-[0_6px_22px_-8px_rgba(52,211,153,0.55)]",
   },
 };
 
@@ -211,32 +228,32 @@ export function MotionPortfolioClient() {
             </div>
 
             {/* Colorful Icon-Backed Key Indicators */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5">
               {MOTION_STUDIO.stats.map((stat) => {
                 const Icon = STAT_ICONS[stat.icon];
                 const style = STAT_STYLES[stat.accent];
                 return (
                   <motion.div
                     key={stat.label}
-                    whileHover={{ y: -4, scale: 1.02 }}
+                    whileHover={{ y: -3, scale: 1.015 }}
                     transition={{ type: "spring", stiffness: 360, damping: 22 }}
-                    className={`group rounded-2xl border ${style.border} ${style.bg} p-4 transition-colors`}
+                    className={`group rounded-xl border ${style.border} ${style.bg} px-3.5 py-3 flex items-center gap-3 transition-colors`}
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <span
-                        className={`flex h-7 w-7 items-center justify-center rounded-lg ${style.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                    <p
-                      className={`font-display text-xl sm:text-2xl font-bold whitespace-nowrap ${style.value}`}
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${style.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
                     >
-                      {stat.value}
-                    </p>
-                    <p className="text-[11px] text-[#C8C3B8] mt-0.5 leading-snug">
-                      {stat.label}
-                    </p>
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p
+                        className={`font-display text-lg sm:text-xl font-bold leading-tight whitespace-nowrap ${style.value}`}
+                      >
+                        {stat.value}
+                      </p>
+                      <p className="text-[11px] text-[#C8C3B8] mt-0.5 leading-snug">
+                        {stat.label}
+                      </p>
+                    </div>
                   </motion.div>
                 );
               })}
@@ -675,20 +692,36 @@ export function MotionPortfolioClient() {
                               href={service.portfolioUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="group w-full inline-flex items-center justify-between rounded-xl border border-[#F4F1EA]/18 bg-[#0A0809]/90 px-4 py-2.5 font-mono text-xs text-[#F4F1EA] hover:border-[#E85D3F] hover:text-[#FF856B] transition-colors"
+                              data-cursor="YOUTUBE"
+                              className={`group w-full inline-flex items-center justify-between gap-2 rounded-xl border px-4 py-3 font-mono text-xs font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${style.sampleBtn}`}
                             >
-                              <span>View Tier Samples (YouTube)</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                              <span className="inline-flex items-center gap-2.5">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-current/15">
+                                  <Play className="w-3 h-3 fill-current ml-0.5" />
+                                </span>
+                                <span className="underline underline-offset-4 decoration-current/45 group-hover:decoration-current">
+                                  View Tier Samples (YouTube)
+                                </span>
+                              </span>
+                              <ExternalLink className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </a>
                           ) : (
                             <a
                               href={PROFILE.contacts.vgen.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="group w-full inline-flex items-center justify-between rounded-xl border border-[#F4F1EA]/18 bg-[#0A0809]/90 px-4 py-2.5 font-mono text-xs text-[#F4F1EA] hover:border-emerald-400 hover:text-emerald-300 transition-colors"
+                              data-cursor="VGEN"
+                              className={`group w-full inline-flex items-center justify-between gap-2 rounded-xl border px-4 py-3 font-mono text-xs font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${style.sampleBtn}`}
                             >
-                              <span>Ask for Custom Quote on VGen</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                              <span className="inline-flex items-center gap-2.5">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-current/15">
+                                  <VGenIcon className="w-3.5 h-3.5" />
+                                </span>
+                                <span className="underline underline-offset-4 decoration-current/45 group-hover:decoration-current">
+                                  Ask for Custom Quote on VGen
+                                </span>
+                              </span>
+                              <ExternalLink className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </a>
                           )}
                         </div>
