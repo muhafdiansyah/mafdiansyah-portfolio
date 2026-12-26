@@ -217,7 +217,7 @@ export function ProjectsShowcaseSection() {
 
                     <div className="mt-6">
                       <span className="inline-flex items-center gap-2.5 rounded-full bg-[#62C5D8] px-5 py-3 text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#071014] transition-all duration-300 group-hover:bg-[#F4F1EA] group-hover:gap-3.5 shadow-[0_10px_30px_-10px_rgba(98,197,216,0.75)]">
-                        <span>Open 7 Case Studies</span>
+                        <span>Open Case Studies</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </span>
                     </div>
@@ -382,7 +382,7 @@ export function ProjectsShowcaseSection() {
                     </p>
 
                     <div className="pt-1 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#D6D2C9] group-hover:text-[#E85D3F] transition-colors">
-                      <span>Browse 7 Behance Works</span>
+                      <span>Browse Behance Works</span>
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>

@@ -146,7 +146,7 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
       "Rebranded system used by 160+ staff with 1,200+ average monthly accesses.",
       "5 new features: face login, profile, landing page, real-time notifications, and updates.",
       "Logo & responsive UI refresh across 4 main views (login, landing, home, profile).",
-      "30 system modifications and 30 bug/error fixes completed.",
+      "30+ system modifications and 30+ bug/error fixes completed.",
     ],
     impactMetrics: [
       { value: "160+", label: "Active Users", accent: "cyan" },
