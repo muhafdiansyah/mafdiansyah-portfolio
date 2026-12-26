@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg: #0a0a0c;
+  --bg-elevated: #111115;
+  --bg-card: #141419;
+  --ink: #f4f1ea;
+  --ink-muted: #a19c92;
+  --ink-subtle: #69655e;
+  --border: rgba(244, 241, 234, 0.11);
+  --border-strong: rgba(244, 241, 234, 0.24);
+  --accent: #e85d3f;
+  --accent-glow: rgba(232, 93, 63, 0.25);
+  --tech: #62c5d8;
+  --cinema: #e5b869;
+
+  --gallery-bg: #f3efe7;
+  --gallery-card: #fbf9f4;
+  --gallery-ink: #121215;
+  --gallery-muted: #5a564e;
+  --gallery-border: rgba(18, 18, 21, 0.12);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom cursor polish on fine-pointer desktops only */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Lenis smooth scrolling baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #0a0a0c;
+}
+
+/* Editorial hairlines & blueprint grids */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 234, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(98, 197, 216, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(98, 197, 216, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-gallery-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 21, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 21, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle cinematic grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Kinetic marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 40s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 241, 234, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 93, 63, 0.7);
+}

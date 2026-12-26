@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="32" fill="#0A0A0C"/>
+  <rect x="2" y="2" width="60" height="60" rx="30" fill="none" stroke="#E85D3F" stroke-width="2.5"/>
+  <text x="32" y="39" text-anchor="middle" fill="#F4F1EA" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-1">MA</text>
+</svg>
