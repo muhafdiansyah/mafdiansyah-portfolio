@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 /**
- * SmoothScroll — silky inertial scrolling powered by Lenis.
+ * SmoothScroll: inertial scrolling powered by Lenis.
  * Automatically disables when `prefers-reduced-motion: reduce` is enabled,
  * intercepts same-page `#anchor` clicks, and resets cleanly on route changes.
  */

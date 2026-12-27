@@ -35,7 +35,7 @@ export const MOTION_STUDIO = {
   brandName: "RayquazaMV",
   alias: "Ray",
   tagline: "Video Editor & Music Video Animator",
-  bio: "Hey — in the video editing world I go by Ray (RayquazaMV). I edit music videos, lyric videos, debut teasers, and motion graphics for singers, independent creators, and VTuber agencies worldwide using Adobe After Effects, Sony Vegas Pro, and Adobe Photoshop.",
+  bio: "In the video editing world I go by **Ray (RayquazaMV)**. I edit **music videos, lyric videos, debut teasers, and motion graphics** for **singers, independent creators, and VTuber agencies** worldwide using **Adobe After Effects, Sony Vegas Pro, and Adobe Photoshop**.",
   stats: [
     { value: "50+", label: "Music videos & motion works", accent: "ember" as const, icon: "film" as const },
     { value: "10M+", label: "Total views worldwide", accent: "gold" as const, icon: "eye" as const },
@@ -57,32 +57,32 @@ export const MOTION_STUDIO = {
   tosRules: [
     {
       title: "Right to Decline",
-      detail: "I reserve the right to decline a commission request and will always share a clear reason.",
+      detail: "I reserve the **right to decline** a commission request and will always share a **clear reason**.",
     },
     {
       title: "Revision Policy",
-      detail: "Unlimited minor revisions are included. Major structural or directional overhauls will be declined.",
+      detail: "**Unlimited minor revisions** are included. **Major structural or directional overhauls** will be declined.",
     },
     {
       title: "Rush Deadline Fee",
-      detail: "Projects needed in less than the standard days carry an additional rush fee of 20% – 40% of the project total.",
+      detail: "Projects needed in less than the standard days carry an **additional rush fee of 20% – 40%** of the project total.",
     },
     {
       title: "SFW Projects Only",
-      detail: "I do not accept NSFW commissions.",
+      detail: "I do not accept **NSFW commissions**.",
     },
     {
       title: "No Mid-Production Cancellation",
-      detail: "Once editing and production have started, a commission cannot be cancelled.",
+      detail: "Once **editing and production have started**, a commission **cannot be cancelled**.",
     },
     {
       title: "Proper Credit",
-      detail: "All commissioned videos must credit me as 'RayquazaMV' or 'Ray' along with my X account (@rayquazamv).",
+      detail: "All commissioned videos must credit me as **'RayquazaMV' or 'Ray'** along with my X account (**@rayquazamv**).",
     },
   ],
   paymentSystem: {
     milestone:
-      "Payment is made after I deliver a 30%–50% progress preview. You may pay either half (50%) or in full at that stage; if you pay half, the remaining balance is settled after the final preview.",
+      "Payment is made after I deliver a **30%–50% progress preview**. You may pay either **half (50%) or in full** at that stage; if you pay half, the **remaining balance** is settled after the final preview.",
     methods: [
       { label: "International", value: "PayPal · VGen Checkout" },
       { label: "Indonesia", value: "BNI · GoPay · ShopeePay" },
@@ -90,6 +90,16 @@ export const MOTION_STUDIO = {
     ],
   },
 } as const;
+
+export const FEATURED_REEL: MotionVideoWork = {
+  id: "rayquaza-motion-design-portfolio",
+  youtubeId: "q8v4RcL8crs",
+  title: "Rayquaza's Motion Design Portfolio",
+  artist: "RayquazaMV · Official Showreel",
+  note: "**Compilation showreel** featuring selected **music videos, lyric animations, visual effects**, and motion design works.",
+  watchUrl: "https://www.youtube.com/watch?v=q8v4RcL8crs",
+  embedUrl: "https://www.youtube.com/embed/q8v4RcL8crs",
+};
 
 export const MOTION_VIDEOS: MotionVideoWork[] = [
   {
@@ -183,11 +193,11 @@ export const COMMISSION_SERVICES: CommissionService[] = [
     priceRange: "70 – 120 USD",
     turnaround: "7 – 14 Days Standard",
     summary:
-      "Clean, readable lyric MV built around static backgrounds, subtle overlays, and smooth panning.",
+      "Clean, readable **lyric MV** built around **static backgrounds**, subtle overlays, and **smooth panning**.",
     highlights: [
-      "Static artwork & clean background staging",
-      "Simple visual overlays and smooth panning motion",
-      "Expressive, beat-synced lyric typography",
+      "**Static artwork** & clean background staging",
+      "Simple **visual overlays** and smooth panning motion",
+      "Expressive, **beat-synced lyric typography**",
     ],
     portfolioUrl: "https://www.youtube.com/playlist?list=PLBmkAgCJrfiI",
     accent: "cyan",
@@ -199,11 +209,11 @@ export const COMMISSION_SERVICES: CommissionService[] = [
     priceRange: "120 – 180 USD",
     turnaround: "14 – 30 Days Standard",
     summary:
-      "A step up with moving backgrounds, layered visual effects, and guided camera movement.",
+      "A step up with **moving backgrounds**, **layered visual effects**, and **guided camera movement**.",
     highlights: [
-      "Animated / moving layered backgrounds",
-      "Selective visual effects & atmospheric particles",
-      "Guided camera pans, zooms & scene transitions",
+      "**Animated / moving** layered backgrounds",
+      "Selective **visual effects** & atmospheric particles",
+      "**Guided camera pans, zooms** & scene transitions",
     ],
     portfolioUrl: "https://www.youtube.com/playlist?list=PLPMUo58S01nI",
     accent: "gold",
@@ -215,11 +225,11 @@ export const COMMISSION_SERVICES: CommissionService[] = [
     priceRange: "Starting from 180 USD",
     turnaround: "21 – 35 Days Standard",
     summary:
-      "Full-scale visual production with dynamic environments, advanced VFX, and ambitious camera work.",
+      "**Full-scale visual production** with **dynamic environments**, **advanced VFX**, and ambitious camera work.",
     highlights: [
-      "Dynamic 2.5D/3D scenes & multi-layered environments",
-      "Advanced visual effects & bespoke scene transitions",
-      "Full camera choreography & optional character animation add-ons",
+      "**Dynamic 2.5D/3D scenes** & multi-layered environments",
+      "**Advanced visual effects** & bespoke scene transitions",
+      "**Full camera choreography** & optional character animation add-ons",
     ],
     portfolioUrl: "https://www.youtube.com/playlist?list=PLdztQ76N5fKM",
     accent: "ember",
@@ -232,11 +242,11 @@ export const COMMISSION_SERVICES: CommissionService[] = [
     priceRange: "50 – 150 USD",
     turnaround: "14 – 30 Days Standard",
     summary:
-      "Short, punchy hype trailer or VTuber debut intro built to hook viewers from the first second.",
+      "Short, punchy **hype trailer** or **VTuber debut intro** built to hook viewers from the first second.",
     highlights: [
-      "Up to 60 seconds of fast-paced visual storytelling",
-      "Advanced VFX, reveal sequences & bold typography",
-      "Dynamic camera moves synced tightly to audio cues",
+      "**Up to 60 seconds** of fast-paced visual storytelling",
+      "**Advanced VFX, reveal sequences** & bold typography",
+      "**Dynamic camera moves** synced tightly to audio cues",
     ],
     portfolioUrl: "https://www.youtube.com/playlist?list=PLe6QHLIqS22k",
     accent: "violet",
@@ -248,11 +258,11 @@ export const COMMISSION_SERVICES: CommissionService[] = [
     priceRange: "Various (Custom Quote)",
     turnaround: "7 – 14 Days Standard",
     summary:
-      "Custom motion pieces tailored to your channel, brand, or upcoming release.",
+      "**Custom motion pieces** tailored to your **channel, brand, or upcoming release**.",
     highlights: [
-      "Stream stinger transitions (up to 10 seconds)",
-      "Animated stream overlays & alert graphics",
-      "Promotional clips, AMV edits & custom showreels",
+      "**Stream stinger transitions** (up to 10 seconds)",
+      "**Animated stream overlays** & alert graphics",
+      "**Promotional clips, AMV edits** & custom showreels",
     ],
     accent: "emerald",
   },

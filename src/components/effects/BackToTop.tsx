@@ -7,7 +7,7 @@ import { ArrowUp } from "lucide-react";
 import { Magnetic } from "@/components/effects/Magnetic";
 
 /**
- * BackToTop — floating magnetic button with a live circular SVG scroll-progress
+ * BackToTop: floating magnetic button with a live circular SVG scroll-progress
  * ring. Appears smoothly after scrolling past 380px and adapts to dark/light pages.
  */
 export function BackToTop() {
@@ -43,11 +43,11 @@ export function BackToTop() {
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.85 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16, scale: 0.85 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50"
+          initial={{ opacity: 0, y: 18, scale: 0.88, filter: "blur(5px)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: 14, scale: 0.88, filter: "blur(5px)" }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50"
         >
           <Magnetic strength={0.35}>
             <button
@@ -55,10 +55,10 @@ export function BackToTop() {
               onClick={scrollToTop}
               data-cursor="TOP"
               aria-label="Back to top"
-              className={`group relative flex h-13 w-13 items-center justify-center rounded-full backdrop-blur-xl shadow-lg transition-colors duration-300 ${
+              className={`group relative flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${
                 isLightPage
-                  ? "bg-[#121215]/90 text-[#F3EFE7] hover:bg-[#E85D3F] hover:text-[#0A0A0C]"
-                  : "bg-[#121216]/90 text-[#F4F1EA] hover:bg-[#E85D3F] hover:text-[#0A0A0C]"
+                  ? "glass-nav-light text-[#121215] hover:bg-[#E85D3F] hover:text-[#0A0A0B]"
+                  : "glass-nav-dark text-[#F4F1EA] hover:bg-[#E85D3F] hover:text-[#0A0A0B]"
               }`}
             >
               {/* Circular Scroll Progress Ring */}

@@ -5,7 +5,7 @@ export interface MetricHighlight {
   icon:
     | "zap"
     | "layers"
-    | "sparkles"
+    | "check"
     | "wrench"
     | "smartphone"
     | "shield"
@@ -59,13 +59,11 @@ export const PROFILE = {
   creativeAlias: "RayquazaMV",
   location: "Yogyakarta, Indonesia",
   /**
-   * PROFILE PICTURE PLACEHOLDER:
-   * Replace `undefined` with `"/images/profile.jpg"` (after adding your photo
-   * into `public/images/profile.jpg`) to display your real portrait.
+   * Profile portrait stored in `public/images/profile.webp`.
    */
-  avatarSrc: undefined as string | undefined,
+  avatarSrc: "/images/profile.webp" as string | undefined,
   intro:
-    "I'm an Information Technology graduate from Universitas Gadjah Mada. As a System Analyst and IT Project Manager, I help teams turn day-to-day business needs into reliable web and mobile software. Alongside that, I work as a freelance Motion Designer and Video Editor (RayquazaMV) for creators around the world — with UI/UX design connecting both sides.",
+    "I'm an **Information Technology graduate from Universitas Gadjah Mada**. As a **System Analyst and IT Project Manager**, I help teams turn day-to-day business needs into reliable **web and mobile software**. Alongside that, I work as a freelance **Motion Designer and Video Editor (RayquazaMV)** for creators around the world, with **UI/UX design** connecting both sides.",
   contacts: {
     instagram: {
       label: "Instagram",
@@ -113,16 +111,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: "QUICK Traktor",
     organizationSub: "CV Karya Hidup Sentosa",
     location: "Yogyakarta, Indonesia",
-    period: "July 2024 — Present",
+    period: "July 2024 – Present",
     type: "Full-Time",
     summary:
-      "Managing internal web and Android application projects from early requirement analysis through testing and rollout, while building shared UI standards for the ICT development team.",
+      "Managing internal **web and Android application** projects from **early requirement analysis** through **testing and rollout**, while building **shared UI standards** for the ICT development team.",
     highlights: [
-      "Wrote system requirements covering problem framing, UI/UX specs, access control rules, process flows, use case diagrams, flowcharts, ERDs, and user manuals.",
-      "Led designers and web/Android programmers in building a shared UI design system and front-end component standard, cutting app development time by up to 40%.",
-      "Coordinated designers, programmers, testers, and internal stakeholders to keep project scope, priorities, and schedules on track.",
-      "Worked closely with testers to set practical QC standards around consistency, usability, and performance.",
-      "Assisted with internal IT team support including recruitment coordination, onboarding training, and competency evaluation.",
+      "Wrote **system requirements** covering problem framing, **UI/UX specs**, access control rules, process flows, **use case diagrams, flowcharts, ERDs**, and user manuals.",
+      "Led designers and web/Android programmers in building a **shared UI design system** and front-end component standard, cutting app development time by **up to 40%**.",
+      "Coordinated **designers, programmers, testers, and internal stakeholders** to keep project scope, priorities, and schedules on track.",
+      "Worked closely with testers to set practical **QC standards** around **consistency, usability, and performance**.",
+      "Assisted with internal IT team support including **recruitment coordination**, **onboarding training**, and **competency evaluation**.",
     ],
     metrics: [
       {
@@ -141,7 +139,7 @@ export const EXPERIENCES: ExperienceItem[] = [
         value: "10+",
         label: "New features shipped",
         accent: "emerald",
-        icon: "sparkles",
+        icon: "check",
       },
       {
         value: "50+",
@@ -163,14 +161,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: "Freelance · RayquazaMV",
     organizationSub: "VGen & X (Twitter)",
     location: "Yogyakarta, Indonesia · Remote Worldwide",
-    period: "June 2021 — Present",
+    period: "June 2021 – Present",
     type: "Freelance",
     summary:
-      "Creating animated music videos, lyric videos, debut teasers, and motion graphics for singers, independent creators, and VTuber agencies around the world.",
+      "Creating **animated music videos, lyric videos, debut teasers, and motion graphics** for **singers, independent creators, and VTuber agencies** around the world.",
     highlights: [
-      "Produced 50+ music videos, lyric animations, and motion graphics pieces for international clients, reaching more than 10M+ combined views.",
-      "Worked with independent creators, vocalists, and entertainment agencies including Hololive across multiple branches.",
-      "Rated 5.0 stars across 100+ VGen reviews through clear communication, progress previews, and reliable turnaround.",
+      "Produced **50+ music videos, lyric animations, and motion graphics** pieces for international clients, reaching more than **10M+ combined views**.",
+      "Worked with **independent creators, vocalists, and entertainment agencies** including **Hololive** across multiple branches.",
+      "Rated **5.0 stars across 100+ VGen reviews** through clear communication, **progress previews**, and reliable turnaround.",
     ],
     metrics: [
       {
@@ -213,7 +211,7 @@ export const EDUCATION = {
   location: "Yogyakarta, Indonesia",
   enrolled: "August 2019",
   graduated: "November 2023",
-  period: "August 2019 — November 2023",
+  period: "August 2019 – November 2023",
   gpa: "3.52 / 4.00",
   honor: "Cum Laude · Graduated with Honor",
   thesis:
@@ -245,23 +243,23 @@ export const ACTIVITIES: ActivityItem[] = [
   {
     role: "Division Coordinator",
     organization: "Community Service Program (KKN-PPM UGM 2022)",
-    period: "June 2022 — August 2022",
+    period: "June 2022 – August 2022",
     summary:
-      "Led the design and documentation team, managed production timelines, and documented program activities.",
+      "Led the **design and documentation team**, managed **production timelines**, and documented program activities.",
   },
   {
     role: "Entrepreneur Division Staff",
     organization: "DTETI Student Organization",
-    period: "January 2020 — December 2021",
+    period: "January 2020 – December 2021",
     summary:
-      "Helped with product design, sales, and business development; co-organized 'Bincang-Bincang Bisnis 2021'.",
+      "Helped with **product design, sales, and business development**; co-organized **'Bincang-Bincang Bisnis 2021'**.",
   },
   {
     role: "Video Editor & Vice Coordinator",
     organization: "Technocorner 2020 & 2021",
-    period: "November 2019 — June 2021",
+    period: "November 2019 – June 2021",
     summary:
-      "Led event video production, content planning, motion graphics, and event documentation.",
+      "Led **event video production**, content planning, **motion graphics**, and event documentation.",
   },
 ];
 
@@ -272,7 +270,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Management & Analysis",
     icon: "briefcase",
     accent: "cyan",
-    description: "Keeping software projects clear, scoped, and moving smoothly from idea to release.",
+    description: "Keeping **software projects** clear, scoped, and moving smoothly from **idea to release**.",
     items: [
       "Project Management",
       "SDLC",
@@ -287,7 +285,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Technical & Design Craft",
     icon: "code",
     accent: "ember",
-    description: "Modeling data and workflows, designing interfaces, and working comfortably in code.",
+    description: "Modeling **data and workflows**, **designing interfaces**, and working comfortably in code.",
     items: [
       "Motion & UI/UX Design",
       "UML Diagram",
@@ -305,7 +303,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Software & Production Suite",
     icon: "sliders",
     accent: "gold",
-    description: "The tools I open every day for documentation, UI prototypes, and video production.",
+    description: "The tools I open every day for **documentation, UI prototypes, and video production**.",
     items: [
       "Figma",
       "Notion",
@@ -327,7 +325,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     label: "Languages",
     icon: "globe",
     accent: "emerald",
-    description: "Communicating with local enterprise teams and international freelance clients.",
+    description: "Communicating with **local enterprise teams** and **international freelance clients**.",
     items: ["Indonesian (Native)", "English (Intermediate)"],
   },
 ];

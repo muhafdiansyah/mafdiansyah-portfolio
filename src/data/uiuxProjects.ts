@@ -30,7 +30,7 @@ export const UIUX_PROJECTS: UIUXProject[] = [
     tools: ["Figma", "Adobe Photoshop"],
     tags: ["Mobile App", "Product Design", "UI/UX", "Education", "Anatomy"],
     contextNote:
-      "My UGM undergraduate thesis project — a user-centered UI prototype built to make learning human head anatomy clearer and easier to navigate.",
+      "**UGM undergraduate thesis project**: a **user-centered UI prototype** built to make learning **human head anatomy** clearer and easier to navigate.",
   },
   {
     id: "finance-management-dashboard",

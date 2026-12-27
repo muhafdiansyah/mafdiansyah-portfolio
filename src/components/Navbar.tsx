@@ -9,11 +9,12 @@ import {
   ChevronDown,
   Compass,
   Film,
+  Home,
   Layers,
-  Menu,
-  X,
+  MessageSquare,
 } from "lucide-react";
 import { Magnetic } from "@/components/effects/Magnetic";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const PORTFOLIO_ITEMS = [
   {
@@ -48,12 +49,16 @@ const HOME_SECTIONS = [
   { id: "skills", href: "/#skills", label: "Skills" },
 ] as const;
 
-type NavKey = "overview" | "portfolios" | "experience" | "education" | "skills";
+type NavKey =
+  | "overview"
+  | "portfolios"
+  | "experience"
+  | "education"
+  | "skills"
+  | "contact";
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [activeHomeSection, setActiveHomeSection] = useState<NavKey>("overview");
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -69,21 +74,29 @@ export function Navbar() {
     restDelta: 0.001,
   });
 
-  // Scroll-spy for active navigation pill on the homepage (viewport-relative)
+  // Viewport-relative scroll-spy for desktop floating pill & mobile bottom tab bar
   useEffect(() => {
     let rafId = 0;
 
     const updateActive = () => {
-      setScrolled(window.scrollY > 24);
       if (!isHomePage) return;
 
-      const threshold = Math.min(260, window.innerHeight * 0.32);
+      const threshold = Math.min(260, window.innerHeight * 0.34);
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80;
+
+      if (nearBottom) {
+        setActiveHomeSection("contact");
+        return;
+      }
+
       const sections: { key: NavKey; el: HTMLElement | null }[] = [
         { key: "experience", el: document.getElementById("experience") },
         { key: "education", el: document.getElementById("education") },
         { key: "portfolios", el: document.getElementById("projects") },
         { key: "skills", el: document.getElementById("skills") },
-        { key: "skills", el: document.getElementById("contact") },
+        { key: "contact", el: document.getElementById("contact") },
       ];
 
       let current: NavKey = "overview";
@@ -111,7 +124,6 @@ export function Navbar() {
   }, [isHomePage]);
 
   useEffect(() => {
-    setMenuOpen(false);
     setDropdownOpen(false);
   }, [pathname]);
 
@@ -127,7 +139,6 @@ export function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setDropdownOpen(false);
-        setMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", onClickOutside);
@@ -141,7 +152,9 @@ export function Navbar() {
   const currentPill: NavKey = isProjectsRoute
     ? "portfolios"
     : isHomePage
-      ? activeHomeSection
+      ? activeHomeSection === "contact"
+        ? "skills"
+        : activeHomeSection
       : "overview";
 
   const isRouteActive = (href: string) => pathname?.startsWith(href);
@@ -160,77 +173,120 @@ export function Navbar() {
     active
       ? isLightPage
         ? "text-[#F3EFE7]"
-        : "text-[#0A0A0C]"
+        : "text-[#0A0A0B]"
       : isLightPage
         ? "text-[#5A564E] hover:text-[#121215]"
-        : "text-[#A19C92] hover:text-[#F4F1EA]";
+        : "text-[#A39E95] hover:text-[#F4F1EA]";
+
+  const scrollToTopIfHome = () => {
+    if (isHomePage) {
+      const lenis = (
+        window as unknown as { __lenis?: { scrollTo: (v: number) => void } }
+      ).__lenis;
+      if (lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // Mobile Bottom Tab Bar items (min 48px touch targets per R-03)
+  const mobileTabs = [
+    {
+      key: "home",
+      href: "/",
+      label: "Home",
+      icon: Home,
+      active: isHomePage && activeHomeSection !== "contact",
+      accent: "ember" as const,
+      onClick: scrollToTopIfHome,
+    },
+    {
+      key: "it",
+      href: "/projects/it",
+      label: "Systems",
+      icon: Compass,
+      active: pathname?.startsWith("/projects/it") ?? false,
+      accent: "cyan" as const,
+    },
+    {
+      key: "motion",
+      href: "/projects/motion",
+      label: "Motion",
+      icon: Film,
+      active: pathname?.startsWith("/projects/motion") ?? false,
+      accent: "ember" as const,
+    },
+    {
+      key: "uiux",
+      href: "/projects/uiux",
+      label: "UI/UX",
+      icon: Layers,
+      active: pathname?.startsWith("/projects/uiux") ?? false,
+      accent: "dark" as const,
+    },
+    {
+      key: "contact",
+      href: "/#contact",
+      label: "Contact",
+      icon: MessageSquare,
+      active: isHomePage && activeHomeSection === "contact",
+      accent: "ember" as const,
+    },
+  ];
 
   return (
     <>
-      <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? isLightPage
-              ? "bg-[#F3EFE7]/92 backdrop-blur-xl border-b border-[#121215]/10 shadow-[0_8px_32px_rgba(18,18,21,0.06)]"
-              : "bg-[#0A0A0C]/88 backdrop-blur-xl border-b border-[#F4F1EA]/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-            : "bg-transparent"
-        }`}
+      {/* Global Top Viewport Reading Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 inset-x-0 z-[60] h-[2px] bg-transparent"
       >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 h-18 flex items-center justify-between gap-4">
-          {/* Brand Monogram */}
+        <motion.div
+          style={{ scaleX }}
+          className="origin-left h-full w-full bg-[#E85D3F]"
+        />
+      </div>
+
+      {/* DESKTOP: Detached Frosted Glass Floating Pill Navbar */}
+      <header className="hidden md:flex fixed top-4 inset-x-0 z-50 justify-center px-5 pointer-events-none">
+        <div
+          className={`pointer-events-auto flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors duration-300 ${
+            isLightPage
+              ? "glass-nav-light text-[#121215]"
+              : "glass-nav-dark text-[#F4F1EA]"
+          }`}
+        >
+          {/* Brand Monogram Pill */}
           <Link
             href="/"
-            className="group flex items-center gap-3 focus:outline-none"
-            aria-label="Muhammad Afdiansyah — Home"
+            onClick={scrollToTopIfHome}
+            className="group flex items-center gap-2.5 rounded-full pl-1 pr-2.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F]"
+            aria-label="Muhammad Afdiansyah, Home"
           >
             <span
-              className={`relative flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs font-medium tracking-tight transition-all duration-300 group-hover:scale-105 ${
+              className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors duration-200 ${
                 isLightPage
-                  ? "border-[#121215]/25 text-[#121215] group-hover:bg-[#121215] group-hover:text-[#F3EFE7]"
-                  : "border-[#F4F1EA]/25 text-[#F4F1EA] group-hover:bg-[#E85D3F] group-hover:border-[#E85D3F] group-hover:text-[#0A0A0C]"
+                  ? "border-[#121215]/16 bg-[#F3EFE7] group-hover:border-[#E85D3F]/60"
+                  : "border-[#F4F1EA]/16 bg-[#0A0A0B] group-hover:border-[#E85D3F]/70"
               }`}
             >
-              MA
+              <BrandLogo className="w-5 h-5" tone={isLightPage ? "light" : "dark"} />
             </span>
-            <div className="hidden sm:flex flex-col leading-none">
-              <span
-                className={`font-display text-sm font-semibold tracking-tight ${
-                  isLightPage ? "text-[#121215]" : "text-[#F4F1EA]"
-                }`}
-              >
-                Muhammad Afdiansyah
-              </span>
-              <span
-                className={`font-mono text-[10px] uppercase tracking-[0.18em] mt-1 ${
-                  isLightPage ? "text-[#5A564E]" : "text-[#A19C92]"
-                }`}
-              >
-                Yogyakarta · ID
-              </span>
-            </div>
+            <span className="hidden xl:inline font-display text-xs font-semibold tracking-tight">
+              Afdiansyah
+            </span>
           </Link>
 
-          {/* Desktop Navigation with Live Scroll-Spy & Portfolios Dropdown */}
-          <nav
-            aria-label="Primary"
-            className={`hidden md:flex items-center gap-1 rounded-full border p-1 ${
-              isLightPage
-                ? "border-[#121215]/12 bg-[#FAF8F3]/85"
-                : "border-[#F4F1EA]/12 bg-[#111115]/80"
-            } backdrop-blur-md`}
-          >
+          <span
+            aria-hidden="true"
+            className={`h-4 w-px ${isLightPage ? "bg-[#121215]/12" : "bg-[#F4F1EA]/12"}`}
+          />
+
+          {/* Center Floating Nav Pills */}
+          <nav aria-label="Primary" className="flex items-center gap-0.5">
             <Link
               href="/"
-              onClick={() => {
-                if (isHomePage) {
-                  const lenis = (
-                    window as unknown as { __lenis?: { scrollTo: (v: number) => void } }
-                  ).__lenis;
-                  if (lenis) lenis.scrollTo(0);
-                  else window.scrollTo({ top: 0, behavior: "smooth" });
-                }
-              }}
-              className={`relative px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+              onClick={scrollToTopIfHome}
+              className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${pillTextClass(
                 currentPill === "overview"
               )}`}
             >
@@ -244,7 +300,7 @@ export function Navbar() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${pillTextClass(
                     active
                   )}`}
                 >
@@ -266,7 +322,7 @@ export function Navbar() {
                 onClick={() => setDropdownOpen((v) => !v)}
                 aria-expanded={dropdownOpen}
                 aria-haspopup="menu"
-                className={`relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${pillTextClass(
                   currentPill === "portfolios"
                 )}`}
               >
@@ -283,28 +339,28 @@ export function Navbar() {
                 {dropdownOpen && (
                   <motion.div
                     role="menu"
-                    initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[360px]"
+                    initial={{ opacity: 0, y: 10, scale: 0.97, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: 8, scale: 0.97, filter: "blur(6px)" }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3.5 w-[360px]"
                   >
                     <div
-                      className={`rounded-2xl border p-2.5 shadow-2xl backdrop-blur-2xl ${
+                      className={`rounded-2xl p-2.5 ${
                         isLightPage
-                          ? "border-[#121215]/14 bg-[#FAF8F3]/98 text-[#121215]"
-                          : "border-[#F4F1EA]/15 bg-[#101014]/98 text-[#F4F1EA]"
+                          ? "glass-dropdown-light text-[#121215]"
+                          : "glass-dropdown-dark text-[#F4F1EA]"
                       }`}
                     >
                       <div className="px-3 pt-1.5 pb-2 flex items-center justify-between">
                         <span
-                          className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
-                            isLightPage ? "text-[#5A564E]" : "text-[#A19C92]"
+                          className={`font-mono text-[11px] ${
+                            isLightPage ? "text-[#5A564E]" : "text-[#A39E95]"
                           }`}
                         >
-                          Select Portfolio
+                          Select portfolio
                         </span>
-                        <span className="font-mono text-[10px] text-[#E85D3F]">
+                        <span className="font-mono text-[11px] text-[#E85D3F]">
                           2 Main · 1 Supporting
                         </span>
                       </div>
@@ -329,7 +385,7 @@ export function Navbar() {
                               <Link
                                 href={item.href}
                                 role="menuitem"
-                                className={`group flex items-start gap-3 rounded-xl p-3 transition-all duration-200 ${
+                                className={`group flex items-start gap-3 rounded-xl p-3 transition-colors duration-200 ${
                                   active
                                     ? isLightPage
                                       ? "bg-[#121215]/8"
@@ -357,7 +413,7 @@ export function Navbar() {
                                     >
                                       {item.title}
                                     </span>
-                                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-40 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E85D3F]" />
+                                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-40 transition-transform duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E85D3F]" />
                                   </div>
                                   <p
                                     className={`text-[11px] mt-0.5 leading-snug ${
@@ -380,14 +436,13 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Skills anchor */}
             {HOME_SECTIONS.slice(2).map((item) => {
               const active = currentPill === item.id;
               return (
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-300 ${pillTextClass(
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${pillTextClass(
                     active
                   )}`}
                 >
@@ -398,126 +453,106 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Magnetic CTA & Mobile Menu Button */}
-          <div className="flex items-center gap-2.5">
-            <Magnetic strength={0.28} className="hidden sm:inline-block">
-              <Link
-                href="/#contact"
-                data-cursor="HELLO"
-                className={`group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium tracking-wide transition-all duration-300 ${
-                  isLightPage
-                    ? "bg-[#121215] text-[#F3EFE7] hover:bg-[#E85D3F] hover:text-[#0A0A0C]"
-                    : "border border-[#F4F1EA]/22 text-[#F4F1EA] hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-[#0A0A0C]"
-                }`}
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </Magnetic>
+          <span
+            aria-hidden="true"
+            className={`h-4 w-px ${isLightPage ? "bg-[#121215]/12" : "bg-[#F4F1EA]/12"}`}
+          />
 
-            <button
-              type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={menuOpen}
-              className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+          {/* Magnetic CTA Pill */}
+          <Magnetic strength={0.25}>
+            <Link
+              href="/#contact"
+              data-cursor="HELLO"
+              className={`group inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${
                 isLightPage
-                  ? "border-[#121215]/20 text-[#121215]"
-                  : "border-[#F4F1EA]/20 text-[#F4F1EA]"
+                  ? "bg-[#121215] text-[#F3EFE7] hover:bg-[#E85D3F] hover:text-[#0A0A0B]"
+                  : "bg-[#E85D3F] text-[#0A0A0B] hover:bg-[#F4F1EA]"
               }`}
             >
-              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Magnetic>
         </div>
-
-        {/* Live Scroll Reading Progress Hairline */}
-        <motion.div
-          aria-hidden="true"
-          style={{ scaleX }}
-          className="origin-left h-[2px] w-full bg-gradient-to-r from-[#62C5D8] via-[#E85D3F] to-[#E5B869]"
-        />
       </header>
 
-      {/* Mobile Full-Screen Drawer */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-[#0A0A0C]/98 backdrop-blur-2xl pt-24 px-6 pb-10 flex flex-col justify-between md:hidden overflow-y-auto"
+      {/* MOBILE: Compact Frosted Glass Top Identity Pill */}
+      <header className="flex md:hidden fixed top-3 inset-x-3 z-50 items-center justify-between gap-2 pointer-events-none">
+        <Link
+          href="/"
+          onClick={scrollToTopIfHome}
+          className={`pointer-events-auto inline-flex items-center gap-2 rounded-full px-2.5 py-1.5 ${
+            isLightPage
+              ? "glass-nav-light text-[#121215]"
+              : "glass-nav-dark text-[#F4F1EA]"
+          }`}
+          aria-label="Muhammad Afdiansyah, Home"
+        >
+          <span
+            className={`flex h-7 w-7 items-center justify-center rounded-full border ${
+              isLightPage
+                ? "border-[#121215]/16 bg-[#F3EFE7]"
+                : "border-[#F4F1EA]/16 bg-[#0A0A0B]"
+            }`}
           >
-            <nav className="flex flex-col divide-y divide-[#F4F1EA]/10">
-              {[
-                { href: "/", label: "Overview" },
-                { href: "/projects/it", label: "System Analysis & Project Management" },
-                { href: "/projects/motion", label: "Motion Design & Video Editing" },
-                { href: "/projects/uiux", label: "UI/UX Design" },
-              ].map((item, idx) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname?.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="py-5 flex items-baseline justify-between group"
-                  >
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-xs text-[#E85D3F]">
-                        0{idx + 1}
-                      </span>
-                      <span
-                        className={`font-display text-xl font-semibold tracking-tight ${
-                          active ? "text-[#E85D3F]" : "text-[#F4F1EA]"
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                    </div>
-                    <ArrowUpRight className="w-5 h-5 text-[#A19C92] shrink-0" />
-                  </Link>
-                );
-              })}
-            </nav>
+            <BrandLogo className="w-4 h-4" tone={isLightPage ? "light" : "dark"} />
+          </span>
+          <span className="font-display text-xs font-semibold tracking-tight pr-1">
+            Afdiansyah
+          </span>
+        </Link>
 
-            <div className="border-t border-[#F4F1EA]/12 pt-6 flex flex-col gap-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19C92]">
-                Direct Channels
-              </p>
-              <div className="flex flex-wrap gap-4 text-sm">
-                <a
-                  href="https://wa.me/6281277701712"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#F4F1EA] underline underline-offset-4 decoration-[#E85D3F]"
-                >
-                  WhatsApp
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/muhammad-afdiansyah-841798196/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#F4F1EA] underline underline-offset-4 decoration-[#F4F1EA]/30"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://vgen.co/rayquazamv"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#F4F1EA] underline underline-offset-4 decoration-[#F4F1EA]/30"
-                >
-                  VGen
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <Link
+          href="/#contact"
+          className="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-[#E85D3F] px-3.5 py-2 font-mono text-[11px] font-semibold text-[#0A0A0B] shadow-lg"
+        >
+          <span>Talk</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </Link>
+      </header>
+
+      {/* MOBILE: Fixed Frosted Glass Bottom Tab Bar (Thumb-Friendly >=48px Targets) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]"
+      >
+        <div
+          className={`mx-auto max-w-md rounded-2xl p-1.5 grid grid-cols-5 gap-1 ${
+            isLightPage ? "glass-nav-light" : "glass-nav-dark"
+          }`}
+        >
+          {mobileTabs.map((tab) => {
+            const Icon = tab.icon;
+            const activeBg =
+              tab.accent === "cyan"
+                ? "bg-[#62C5D8] text-[#071014]"
+                : tab.accent === "dark" && isLightPage
+                  ? "bg-[#121215] text-[#F3EFE7]"
+                  : "bg-[#E85D3F] text-[#0A0A0B]";
+
+            const inactiveText = isLightPage
+              ? "text-[#5A564E] hover:text-[#121215]"
+              : "text-[#A39E95] hover:text-[#F4F1EA]";
+
+            return (
+              <Link
+                key={tab.key}
+                href={tab.href}
+                onClick={tab.onClick}
+                aria-current={tab.active ? "page" : undefined}
+                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl min-h-[48px] px-1 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F] ${
+                  tab.active ? activeBg : inactiveText
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="font-mono text-[10px] font-medium leading-none tracking-tight">
+                  {tab.label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </>
   );
 }

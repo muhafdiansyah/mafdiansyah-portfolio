@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
+import { RichText } from "@/components/RichText";
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -23,10 +24,18 @@ export function FadeUp({
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.72, delay, ease: EDITORIAL_EASE }}
+      initial={
+        prefersReduced
+          ? { opacity: 1 }
+          : { opacity: 0, y, filter: "blur(8px)" }
+      }
+      whileInView={
+        prefersReduced
+          ? { opacity: 1 }
+          : { opacity: 1, y: 0, filter: "blur(0px)" }
+      }
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.68, delay, ease: EDITORIAL_EASE }}
       className={className}
       {...rest}
     >
@@ -48,9 +57,17 @@ export function MaskedLine({ children, delay = 0, className = "" }: MaskedLinePr
     <span className={`block overflow-hidden pb-2 -mb-2 ${className}`}>
       <motion.span
         className="block"
-        initial={prefersReduced ? { opacity: 1, y: "0%" } : { opacity: 0, y: "105%" }}
-        animate={{ opacity: 1, y: "0%" }}
-        transition={{ duration: 0.85, delay, ease: EDITORIAL_EASE }}
+        initial={
+          prefersReduced
+            ? { opacity: 1, y: "0%" }
+            : { opacity: 0, y: "105%", filter: "blur(6px)" }
+        }
+        animate={
+          prefersReduced
+            ? { opacity: 1, y: "0%" }
+            : { opacity: 1, y: "0%", filter: "blur(0px)" }
+        }
+        transition={{ duration: 0.82, delay, ease: EDITORIAL_EASE }}
       >
         {children}
       </motion.span>
@@ -85,17 +102,17 @@ export function SectionHeading({
     >
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#E85D3F]">
+          <span className="font-mono text-xs text-[#E85D3F] tabular-nums">
             {index}
           </span>
           <span
             className={`h-px w-8 ${
-              isLight ? "bg-[#121215]/25" : "bg-[#F4F1EA]/25"
+              isLight ? "bg-[#121215]/20" : "bg-[#F4F1EA]/20"
             }`}
           />
           <span
-            className={`font-mono text-xs tracking-[0.18em] uppercase ${
-              isLight ? "text-[#5A564E]" : "text-[#A19C92]"
+            className={`font-mono text-xs ${
+              isLight ? "text-[#5A564E]" : "text-[#A39E95]"
             }`}
           >
             {eyebrow}
@@ -120,7 +137,7 @@ export function SectionHeading({
                 isLight ? "text-[#5A564E]" : "text-[#A19C92]"
               }`}
             >
-              {description}
+              <RichText text={description} tone={tone} />
             </p>
           </div>
         )}

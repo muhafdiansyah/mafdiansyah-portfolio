@@ -10,7 +10,7 @@ interface MagneticProps {
 }
 
 /**
- * Magnetic wrapper — pulls interactive CTAs & buttons subtly toward the cursor
+ * Magnetic wrapper: pulls interactive CTAs and buttons subtly toward the cursor
  * with spring physics, snapping back cleanly on leave.
  */
 export function Magnetic({

@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
-import { Briefcase, Code2, Globe, Sliders } from "lucide-react";
+import React, { useState } from "react";
+import { Briefcase, Code2, Globe, Pause, Play, Sliders } from "lucide-react";
 import { SKILL_GROUPS, type SkillGroup } from "@/data/profile";
 import { FadeUp, SectionHeading } from "@/components/MotionPrimitives";
 import { SpotlightCard } from "@/components/effects/SpotlightCard";
 import { ToolBadgeIcon } from "@/components/ToolIcons";
+import { RichText } from "@/components/RichText";
 
 const MARQUEE_ROW_1 = [
   "Project Management",
@@ -33,50 +34,29 @@ const MARQUEE_ROW_2 = [
   "Canva",
 ];
 
-const GROUP_ICONS: Record<SkillGroup["icon"], React.ComponentType<{ className?: string }>> = {
+const GROUP_ICONS: Record<
+  SkillGroup["icon"],
+  React.ComponentType<{ className?: string }>
+> = {
   briefcase: Briefcase,
   code: Code2,
   sliders: Sliders,
   globe: Globe,
 };
 
-const GROUP_ACCENTS: Record<
-  SkillGroup["accent"],
-  { iconWrap: string; spotlight: string; index: string }
-> = {
-  cyan: {
-    iconWrap: "border-[#62C5D8]/40 bg-[#62C5D8]/15 text-[#7CE0F3]",
-    spotlight: "rgba(98, 197, 216, 0.12)",
-    index: "text-[#7CE0F3]",
-  },
-  ember: {
-    iconWrap: "border-[#E85D3F]/40 bg-[#E85D3F]/15 text-[#FF856B]",
-    spotlight: "rgba(232, 93, 63, 0.13)",
-    index: "text-[#FF856B]",
-  },
-  gold: {
-    iconWrap: "border-[#E5B869]/40 bg-[#E5B869]/15 text-[#FAD68F]",
-    spotlight: "rgba(229, 184, 105, 0.12)",
-    index: "text-[#FAD68F]",
-  },
-  emerald: {
-    iconWrap: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300",
-    spotlight: "rgba(52, 211, 153, 0.12)",
-    index: "text-emerald-300",
-  },
-};
-
 export function SkillsSection() {
+  const [marqueePaused, setMarqueePaused] = useState(false);
+
   return (
     <section
       id="skills"
-      className="relative py-24 md:py-32 border-b border-[#F4F1EA]/10 bg-[#0D0D10] overflow-hidden"
+      className="relative py-24 md:py-28 bg-[#0A0A0B] overflow-hidden"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <FadeUp>
           <SectionHeading
             index="05"
-            eyebrow="Skills & Tools"
+            eyebrow="Skills & tools"
             title={
               <>
                 What I work{" "}
@@ -85,13 +65,37 @@ export function SkillsSection() {
                 </span>
               </>
             }
-            description="Skills and software I use regularly across software analysis, project management, interface design, and video editing."
+            description="Skills and software I use regularly across **software analysis, project management**, **interface design**, and **video editing**."
+            rightSlot={
+              <button
+                type="button"
+                onClick={() => setMarqueePaused((p) => !p)}
+                aria-pressed={marqueePaused}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#F4F1EA]/14 bg-[#111114] px-3 py-1.5 font-mono text-xs text-[#A39E95] transition-colors hover:border-[#F4F1EA]/30 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D3F]"
+              >
+                {marqueePaused ? (
+                  <>
+                    <Play className="w-3.5 h-3.5" />
+                    <span>Resume ticker</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="w-3.5 h-3.5" />
+                    <span>Pause ticker</span>
+                  </>
+                )}
+              </button>
+            }
           />
         </FadeUp>
       </div>
 
-      {/* Kinetic Typography Marquee Ribbon */}
-      <div className="marquee-wrapper my-12 md:my-14 border-y border-[#F4F1EA]/10 py-6 space-y-4 select-none bg-[#0A0A0C]/60">
+      {/* Typography Marquee Ribbon (Pauses on Hover or Explicit Pause Control, R-39) */}
+      <div
+        className={`marquee-wrapper my-12 border-y border-[#F4F1EA]/[0.07] py-6 space-y-4 select-none bg-[#0D0D10]/60 ${
+          marqueePaused ? "marquee-paused" : ""
+        }`}
+      >
         <div className="overflow-hidden">
           <div className="animate-marquee-left items-center gap-8">
             {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => (
@@ -114,35 +118,38 @@ export function SkillsSection() {
                 key={`${item}-${idx}`}
                 className="inline-flex items-center gap-8 whitespace-nowrap"
               >
-                <span className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#A19C92] hover:text-[#62C5D8] transition-colors">
+                <span className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#A39E95] hover:text-[#62C5D8] transition-colors">
                   {item}
                 </span>
-                <span className="font-mono text-xs text-[#69655E]">//</span>
+                <span className="font-mono text-xs text-[#6E6A63]">/</span>
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Four Capability Clusters with Category Icons (No Filters) */}
+      {/* Four Capability Clusters */}
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SKILL_GROUPS.map((group, idx) => {
             const Icon = GROUP_ICONS[group.icon];
-            const accent = GROUP_ACCENTS[group.accent];
+            const isTechGroup = group.id === "management" || group.id === "technical";
+            const iconAccent = isTechGroup
+              ? "border-[#62C5D8]/25 bg-[#0C1014] text-[#62C5D8]"
+              : "border-[#E85D3F]/25 bg-[#130D0C] text-[#E85D3F]";
 
             return (
-              <FadeUp key={group.id} delay={idx * 0.06}>
+              <FadeUp key={group.id} delay={idx * 0.05}>
                 <SpotlightCard
-                  spotlightColor={accent.spotlight}
-                  className="group h-full rounded-2xl border border-[#F4F1EA]/12 bg-[#121216] p-6 sm:p-8 hover:border-[#F4F1EA]/25 transition-colors"
+                  spotlightColor="rgba(244, 241, 234, 0.05)"
+                  className="group h-full rounded-2xl border border-[#F4F1EA]/12 bg-[#111114] p-6 sm:p-8 hover:border-[#F4F1EA]/22 transition-colors"
                 >
                   <div className="h-full flex flex-col justify-between gap-6">
                     <div>
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3.5 min-w-0">
                           <span
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${accent.iconWrap} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconAccent}`}
                           >
                             <Icon className="w-5 h-5" />
                           </span>
@@ -150,12 +157,12 @@ export function SkillsSection() {
                             {group.label}
                           </h3>
                         </div>
-                        <span className={`font-mono text-[11px] shrink-0 ${accent.index}`}>
+                        <span className="font-mono text-xs text-[#6E6A63] shrink-0 tabular-nums">
                           {group.index}
                         </span>
                       </div>
-                      <p className="mt-3 text-sm text-[#A19C92] leading-relaxed">
-                        {group.description}
+                      <p className="mt-3 text-sm text-[#A39E95] leading-relaxed">
+                        <RichText text={group.description} />
                       </p>
                     </div>
 
@@ -163,7 +170,7 @@ export function SkillsSection() {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#F4F1EA]/14 bg-[#0A0A0C]/85 px-3 py-2 text-xs sm:text-[13px] font-medium text-[#E8E4DC] transition-all duration-200 hover:border-[#E85D3F]/60 hover:text-[#F4F1EA] hover:-translate-y-0.5"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#F4F1EA]/12 bg-[#16161A] px-3 py-2 text-xs sm:text-[13px] font-medium text-[#E8E4DC] transition-[transform,border-color,color] duration-200 hover:border-[#F4F1EA]/35 hover:text-[#F4F1EA] hover:-translate-y-0.5"
                         >
                           <ToolBadgeIcon name={item} className="w-4 h-4 shrink-0" />
                           <span>{item}</span>

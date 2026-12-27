@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="32" fill="#0A0A0C"/>
-  <rect x="2" y="2" width="60" height="60" rx="30" fill="none" stroke="#E85D3F" stroke-width="2.5"/>
-  <text x="32" y="39" text-anchor="middle" fill="#F4F1EA" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-1">MA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="22" fill="#0A0A0B"/>
+  <rect x="2" y="2" width="96" height="96" rx="20" stroke="#F4F1EA" stroke-opacity="0.14" stroke-width="2.5"/>
+  <g transform="translate(8 8) scale(0.84)">
+    <path d="M61 44V84H49.2V75.5L61 48.5V44Z" fill="#E85D3F"/>
+    <path d="M7 18H21L34.5 43L48 18H61.5L49.2 41.5V33.5L34.5 64.5L16.5 31.5V66L7 84V18Z" fill="#E85D3F"/>
+    <path d="M16.5 37L19.5 41.5V84H7L16.5 66V37Z" fill="#F4F1EA"/>
+    <path d="M34.5 64.5L51.5 29.5V37L37.2 64.5H34.5Z" fill="#FF785A"/>
+    <path d="M62.4 24.5L40.4 64.5H43.4L63.8 27.2L62.4 24.5Z" fill="#FF785A"/>
+    <path d="M64.2 39.5L54.6 58.5H57.3L65.4 42.3L64.2 39.5Z" fill="#FF785A"/>
+    <path d="M65.8 18H68.4L94.5 84H91.8L65.8 18Z" fill="#62C5D8"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M65.8 18L30.8 84H44.2L50.2 70H74.2L79.8 84H92.2L65.8 18ZM64.2 39.5L54.6 58.5H71.8L64.2 39.5Z" fill="#F4F1EA"/>
+  </g>
 </svg>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   BehanceIcon,
   InstagramIcon,
@@ -32,25 +33,38 @@ export function Footer() {
       className={`border-t transition-colors ${
         isLightPage
           ? "bg-[#ECE7DD] border-[#121215]/12 text-[#121215]"
-          : "bg-[#070709] border-[#F4F1EA]/10 text-[#F4F1EA]"
+          : "bg-[#0A0A0B] border-[#F4F1EA]/[0.07] text-[#F4F1EA]"
       }`}
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-12 md:py-16">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-12 pb-28 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-current/10">
           <div className="md:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E85D3F] mb-3">
-              Personal Portfolio
-            </p>
-            <p className="font-display text-2xl font-semibold tracking-tight">
-              {PROFILE.name}
-            </p>
+            <div className="flex items-center gap-3 mb-3">
+              <span
+                className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                  isLightPage
+                    ? "border-[#121215]/14 bg-[#FAF8F3]"
+                    : "border-[#F4F1EA]/14 bg-[#111114]"
+                }`}
+              >
+                <BrandLogo className="w-6 h-6" tone={isLightPage ? "light" : "dark"} />
+              </span>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E85D3F]">
+                  Personal Portfolio
+                </p>
+                <p className="font-display text-xl sm:text-2xl font-semibold tracking-tight leading-tight">
+                  {PROFILE.name}
+                </p>
+              </div>
+            </div>
             <p
               className={`mt-2 text-sm max-w-sm leading-relaxed ${
-                isLightPage ? "text-[#5A564E]" : "text-[#A19C92]"
+                isLightPage ? "text-[#5A564E]" : "text-[#A39E95]"
               }`}
             >
               System Analysis &amp; Project Management, Motion Design &amp; Video Editing
-              (RayquazaMV), and UI/UX Design — based in Yogyakarta, Indonesia.
+              (RayquazaMV), and UI/UX Design in Yogyakarta, Indonesia.
             </p>
           </div>
 

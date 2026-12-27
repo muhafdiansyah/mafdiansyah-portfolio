@@ -36,7 +36,7 @@ export interface ITPlaceholderSlot {
   label: string;
   caption: string;
   diagramKind: PlaceholderDiagramKind;
-  /** PLACEHOLDER ASSET OVERRIDE — set a public image path when ready */
+  /** PLACEHOLDER ASSET OVERRIDE: set a public image path when ready */
   imageSrc?: string;
 }
 
@@ -65,9 +65,9 @@ export interface ITProjectCaseStudy {
 }
 
 export const IT_CORE_RESPONSIBILITIES = [
-  "Support and standardize workflows inside the ICT unit for the internal developer team.",
-  "Make sure agreed UI/UX and coding standards are actually followed in day-to-day projects.",
-  "Help keep team capacity and technical competency ready for upcoming work.",
+  "Support and **standardize workflows** inside the ICT unit for the **internal developer team**.",
+  "Make sure agreed **UI/UX and coding standards** are actually followed in day-to-day projects.",
+  "Help keep **team capacity and technical competency** ready for upcoming work.",
 ];
 
 export const IT_PROJECTS: ITProjectCaseStudy[] = [
@@ -81,20 +81,20 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "Project Manager · UI/UX Designer",
     teamComposition: "1 UI/UX Designer · 2 Web Programmers · 1 Android Programmer",
     overview:
-      "Built a shared UI/UX design system and reusable UI code components so Web and Android teams stop rebuilding the same screens from scratch.",
+      "Built a **shared UI/UX design system** and **reusable UI code components** so Web and Android teams stop rebuilding the same screens from scratch.",
     businessContext:
-      "Internal Web and Android developers needed consistent UI templates and ready-to-use component code to speed up builds and keep internal apps looking familiar.",
+      "Internal **Web and Android developers** needed **consistent UI templates** and ready-to-use component code to speed up builds and keep internal apps looking familiar.",
     responsibilities: [
-      "Identified which UI components Web and Android projects needed most.",
-      "Planned the development timeline and tracked component milestones.",
-      "Designed standard UI/UX components and documentation guidelines.",
-      "Reviewed built components with developers to make sure they matched the spec.",
+      "Identified which **UI components** Web and Android projects needed most.",
+      "Planned the **development timeline** and tracked component milestones.",
+      "Designed **standard UI/UX components** and documentation guidelines.",
+      "Reviewed built components with developers to make sure they **matched the spec**.",
     ],
     deliverables: [
-      "130+ Web UI component variants (inputs, tables, cards, buttons, alerts, banners, etc.).",
-      "70 Android UI component variants aligned with the Web design language.",
-      "UI/UX standardization guidelines and usage documentation.",
-      "Up to 40% faster application development.",
+      "**130+ Web UI component variants** (inputs, tables, cards, buttons, alerts, banners, etc.).",
+      "**70 Android UI component variants** aligned with the Web design language.",
+      "**UI/UX standardization guidelines** and usage documentation.",
+      "**Up to 40% faster** application development.",
     ],
     impactMetrics: [
       { value: "130+", label: "Web UI Variants", accent: "cyan" },
@@ -133,20 +133,20 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 UI/UX Designer · 2 Web Programmers",
     overview:
-      "Rebranded and modernized the company's integrated web operational system, adding mobile-responsive layouts, new features, and ongoing fixes.",
+      "**Rebranded and modernized** the company's **integrated web operational system**, adding mobile-responsive layouts, new features, and ongoing fixes.",
     businessContext:
-      "Used daily by 160+ internal staff, the ERP needed a cleaner visual identity, mobile-compatible primary views, real-time notifications, and steady bug cleanup.",
+      "Used daily by **160+ internal staff**, the ERP needed a cleaner visual identity, **mobile-compatible primary views**, **real-time notifications**, and steady bug cleanup.",
     responsibilities: [
-      "Gathered requirements and scoped changes for the rebranding and new features.",
-      "Planned the project timeline, priorities, and stakeholder reviews.",
-      "Designed the updated UI/UX and responsive layouts for the core views.",
-      "Tracked development progress and tested completed features and fixes.",
+      "Gathered **requirements** and scoped changes for the **rebranding and new features**.",
+      "Planned the **project timeline**, priorities, and stakeholder reviews.",
+      "Designed the **updated UI/UX** and **responsive layouts** for the core views.",
+      "Tracked development progress and **tested completed features and fixes**.",
     ],
     deliverables: [
-      "Rebranded system used by 160+ staff with 1,200+ average monthly accesses.",
-      "5 new features: face login, profile, landing page, real-time notifications, and updates.",
-      "Logo & responsive UI refresh across 4 main views (login, landing, home, profile).",
-      "30+ system modifications and 30+ bug/error fixes completed.",
+      "Rebranded system used by **160+ staff** with **1,200+ average monthly accesses**.",
+      "**5 new features**: face login, profile, landing page, real-time notifications, and updates.",
+      "Logo & **responsive UI refresh** across **4 main views** (login, landing, home, profile).",
+      "**30+ system modifications** and **30+ bug/error fixes** completed.",
     ],
     impactMetrics: [
       { value: "160+", label: "Active Users", accent: "cyan" },
@@ -185,19 +185,19 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 UI/UX Designer · 2 Android Programmers",
     overview:
-      "Built the Android version of the company's integrated operational system around 7 reusable core modules and clean mobile navigation.",
+      "Built the **Android version** of the company's integrated operational system around **7 reusable core modules** and clean mobile navigation.",
     businessContext:
-      "Bringing company operations to Android required solid shared foundations for login, device registration, sessions, notifications, and internal app updates.",
+      "Bringing company operations to **Android** required solid shared foundations for **login, device registration, sessions, notifications**, and internal app updates.",
     responsibilities: [
-      "Analyzed functional requirements for the mobile app and shared Android libraries.",
-      "Set project timelines and coordinated milestones with Android developers.",
-      "Designed mobile UI/UX screens and user flows for login, home, and profile.",
-      "Monitored engineering progress and tested builds before release.",
+      "Analyzed **functional requirements** for the mobile app and **shared Android libraries**.",
+      "Set **project timelines** and coordinated milestones with Android developers.",
+      "Designed **mobile UI/UX screens** and user flows for login, home, and profile.",
+      "Monitored engineering progress and **tested builds before release**.",
     ],
     deliverables: [
-      "7 Android modules/libraries: auth, authorization, device registration, session, notifications, app update, and internal app store.",
-      "3 main mobile screens: Login, Home, and Profile.",
-      "4 system modification orders and 2 bug/error fixes completed.",
+      "**7 Android modules/libraries**: auth, authorization, device registration, session, notifications, app update, and internal app store.",
+      "**3 main mobile screens**: Login, Home, and Profile.",
+      "**4 system modification orders** and **2 bug/error fixes** completed.",
     ],
     impactMetrics: [
       { value: "7", label: "Android Core Modules", accent: "cyan" },
@@ -236,19 +236,19 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "System Analyst · Project Manager · Technical & UI/UX Designer",
     teamComposition: "3 Web Programmers",
     overview:
-      "Maintained and expanded the internal ICT order administration system with better dashboards, clearer flows, and faster troubleshooting.",
+      "Maintained and expanded the **internal ICT order administration system** with **better dashboards**, clearer flows, and faster troubleshooting.",
     businessContext:
-      "ICT teams rely on this platform to handle work orders, watch work-in-progress loads, track rejected tickets, and enforce standard turnaround times.",
+      "ICT teams rely on this platform to handle **work orders**, watch **work-in-progress loads**, track rejected tickets, and enforce **standard turnaround times**.",
     responsibilities: [
-      "Analyzed operational requests and defined functional system changes.",
-      "Created UI/UX mockups, system flowcharts, and ERDs whenever needed.",
-      "Troubleshot day-to-day system issues directly with web programmers.",
-      "Oversaw implementation and tested finished feature and fix orders.",
+      "Analyzed **operational requests** and defined functional system changes.",
+      "Created **UI/UX mockups, system flowcharts, and ERDs** whenever needed.",
+      "**Troubleshot day-to-day system issues** directly with web programmers.",
+      "Oversaw implementation and **tested finished feature and fix orders**.",
     ],
     deliverables: [
-      "4 new feature orders: evaluation feature, reject dashboard, project WIP dashboard, and standard order time settings.",
-      "20 system modification orders improving workflows and usability.",
-      "10+ bug and error fix orders resolved.",
+      "**4 new feature orders**: evaluation feature, reject dashboard, project WIP dashboard, and standard order time settings.",
+      "**20 system modification orders** improving workflows and usability.",
+      "**10+ bug and error fix orders** resolved.",
     ],
     impactMetrics: [
       { value: "4", label: "New Features", accent: "cyan" },
@@ -286,19 +286,19 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     domain: "AI-Driven Front-End Standardization",
     role: "Front-end Standardization Lead",
     overview:
-      "Defined UI standards and reusable HTML templates for an AI-assisted UI generation workflow so generated interfaces stay clean and maintainable.",
+      "Defined **UI standards** and **reusable HTML templates** for an **AI-assisted UI generation workflow** so generated interfaces stay clean and maintainable.",
     businessContext:
-      "AI-generated screens needed strict component guidelines and consistent HTML templates to match our design system and remain practical for developers to maintain.",
+      "AI-generated screens needed **strict component guidelines** and **consistent HTML templates** to match our design system and remain practical for developers to maintain.",
     responsibilities: [
-      "Led front-end standardization for the AI-driven UI generation system.",
-      "Defined reusable UI components and HTML base templates.",
-      "Evaluated AI-generated outputs for consistency, usability, and design-system fit.",
-      "Coordinated with developers to make generated interfaces more reliable.",
+      "Led **front-end standardization** for the AI-driven UI generation system.",
+      "Defined **reusable UI components** and **HTML base templates**.",
+      "Evaluated AI-generated outputs for **consistency, usability, and design-system fit**.",
+      "Coordinated with developers to make **generated interfaces more reliable**.",
     ],
     deliverables: [
-      "UI standards, reusable component specs, and baseline HTML templates for AI generation.",
-      "Output review criteria checking usability and design-system alignment.",
-      "More consistent, easier-to-maintain AI-generated front-end code.",
+      "**UI standards**, reusable component specs, and **baseline HTML templates** for AI generation.",
+      "**Output review criteria** checking usability and design-system alignment.",
+      "More **consistent, easier-to-maintain** AI-generated front-end code.",
     ],
     impactMetrics: [
       { value: "UI Specs", label: "AI Guardrails", accent: "cyan" },
@@ -337,18 +337,18 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 Web Programmer",
     overview:
-      "Rebuilt the daily work report (LHK) incentive platform for ICT programmers, simplifying the UI and cutting estimated task time nearly in half.",
+      "Rebuilt the **daily work report (LHK) incentive platform** for ICT programmers, simplifying the UI and **cutting estimated task time nearly in half**.",
     businessContext:
-      "Programmers needed a simpler way to log LHK reports, route approvals, generate PDFs, and receive status updates without repetitive manual steps.",
+      "Programmers needed a simpler way to **log LHK reports**, **route approvals**, **generate PDFs**, and receive status updates without repetitive manual steps.",
     responsibilities: [
-      "Mapped programmer reporting pain points and defined system requirements.",
-      "Created the development timeline and coordinated with the web programmer.",
-      "Redesigned the interface and streamlined the input-to-approval workflow.",
-      "Supervised implementation and tested all features end to end.",
+      "Mapped **programmer reporting pain points** and defined system requirements.",
+      "Created the **development timeline** and coordinated with the web programmer.",
+      "Redesigned the interface and streamlined the **input-to-approval workflow**.",
+      "Supervised implementation and **tested all features end to end**.",
     ],
     deliverables: [
-      "Full UI and workflow overhaul cutting estimated task completion time by up to 50%.",
-      "4 core features: LHK input, approval mechanism, PDF generation, and notifications.",
+      "Full UI and workflow overhaul **cutting estimated task completion time by up to 50%**.",
+      "**4 core features**: LHK input, approval mechanism, PDF generation, and notifications.",
     ],
     impactMetrics: [
       { value: "Up to 50%", label: "Faster Task Completion", accent: "emerald" },
@@ -387,16 +387,16 @@ export const IT_PROJECTS: ITProjectCaseStudy[] = [
     role: "System Analyst · Project Manager · UI/UX Designer",
     teamComposition: "1 Web Programmer",
     overview:
-      "Designed a dedicated Kaizen idea reporting system so company staff can easily submit and track continuous-improvement suggestions.",
+      "Designed a dedicated **Kaizen idea reporting system** so company staff can easily **submit and track continuous-improvement suggestions**.",
     businessContext:
-      "Company staff needed a straightforward digital space to log Kaizen improvement ideas with a clean structure across menus and submission screens.",
+      "Company staff needed a straightforward digital space to **log Kaizen improvement ideas** with a clean structure across **menus and submission screens**.",
     responsibilities: [
-      "Analyzed functional requirements for staff Kaizen idea reporting.",
-      "Built the project development timeline.",
-      "Designed the full UI/UX structure across menus and pages.",
+      "Analyzed **functional requirements** for staff Kaizen idea reporting.",
+      "Built the **project development timeline**.",
+      "Designed the **full UI/UX structure** across menus and pages.",
     ],
     deliverables: [
-      "Complete system UI/UX design covering 2 main menus and 10+ page screens.",
+      "Complete **system UI/UX design** covering **2 main menus and 10+ page screens**.",
     ],
     impactMetrics: [
       { value: "2 Menus", label: "Core Navigation Areas", accent: "cyan" },

@@ -10,7 +10,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * SpotlightCard — casts a smooth radial cursor-following glow across the card
+ * SpotlightCard: casts a subtle radial cursor-following highlight across the card
  * surface while keeping content crisp and readable.
  */
 export function SpotlightCard({

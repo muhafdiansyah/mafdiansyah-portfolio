@@ -5,11 +5,12 @@ import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import { CustomCursor } from "@/components/effects/CustomCursor";
 import { BackToTop } from "@/components/effects/BackToTop";
+import { PageTransition } from "@/components/effects/PageTransition";
 
 export const metadata: Metadata = {
   title: {
-    default: "Muhammad Afdiansyah — System Analysis, Project Management & Motion Design",
-    template: "%s — Muhammad Afdiansyah",
+    default: "Muhammad Afdiansyah | System Analysis, Project Management & Motion Design",
+    template: "%s | Muhammad Afdiansyah",
   },
   description:
     "Personal portfolio of Muhammad Afdiansyah: IT System Analyst & Project Manager, Motion Designer & Video Editor (RayquazaMV), and UI/UX Designer based in Yogyakarta, Indonesia.",
@@ -49,7 +50,9 @@ export default function RootLayout({
         <CustomCursor />
         <div className="film-grain" aria-hidden="true" />
         <Navbar />
-        <main>{children}</main>
+        <main>
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <BackToTop />
       </body>

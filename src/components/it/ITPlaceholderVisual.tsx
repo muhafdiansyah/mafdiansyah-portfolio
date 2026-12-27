@@ -5,7 +5,7 @@ import { Maximize2 } from "lucide-react";
 import type { ITPlaceholderSlot, PlaceholderDiagramKind } from "@/data/itProjects";
 
 /**
- * PLACEHOLDER ASSET COMPONENT — SYSTEM ANALYSIS & PM CASE STUDIES
+ * PLACEHOLDER ASSET COMPONENT: SYSTEM ANALYSIS & PM CASE STUDIES
  * Compact clickable thumbnail that opens a full-screen lightbox overlay.
  * To swap with a real screenshot, set `imageSrc` in `src/data/itProjects.ts`.
  */
@@ -179,13 +179,13 @@ export function ITPlaceholderThumb({
       onClick={onOpen}
       data-placeholder-asset={!placeholder.imageSrc ? "true" : "false"}
       data-cursor="PREVIEW"
-      className="group text-left rounded-xl border border-[#62C5D8]/22 bg-[#0A0E13] overflow-hidden flex flex-col transition-all duration-300 hover:border-[#62C5D8]/70 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_rgba(98,197,216,0.35)] focus:outline-none"
+      className="group text-left rounded-xl border border-[#62C5D8]/20 bg-[#0A0E13] overflow-hidden flex flex-col transition-[transform,border-color] duration-200 hover:border-[#62C5D8]/65 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#62C5D8]"
     >
-      <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-[#F4F1EA]/8 bg-[#080B0F] font-mono text-[9px] uppercase tracking-[0.14em]">
-        <span className="text-[#7CE0F3] truncate">
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-[#F4F1EA]/8 bg-[#080B0F] font-mono text-[10px]">
+        <span className="text-[#62C5D8] truncate tabular-nums">
           {projectIndex} · {placeholder.slot}
         </span>
-        <Maximize2 className="w-3 h-3 text-[#8E8A82] group-hover:text-[#7CE0F3] transition-colors shrink-0" />
+        <Maximize2 className="w-3 h-3 text-[#6E6A63] group-hover:text-[#62C5D8] transition-colors shrink-0" />
       </div>
 
       <div className="relative aspect-[16/10] w-full bg-tech-grid overflow-hidden">
@@ -193,15 +193,17 @@ export function ITPlaceholderThumb({
           <img
             src={placeholder.imageSrc}
             alt={placeholder.label}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            width={640}
+            height={400}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute inset-0 p-2 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+          <div className="absolute inset-0 p-2 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <BlueprintSchematic kind={placeholder.diagramKind} />
           </div>
         )}
         <div className="pointer-events-none absolute inset-0 bg-[#070A0E]/0 group-hover:bg-[#070A0E]/20 transition-colors flex items-end justify-end p-2">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity rounded-md bg-[#0A0A0C]/85 border border-[#62C5D8]/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#7CE0F3]">
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity rounded-md bg-[#0A0A0B]/92 border border-[#62C5D8]/35 px-2 py-0.5 font-mono text-[10px] text-[#62C5D8]">
             Click to enlarge
           </span>
         </div>

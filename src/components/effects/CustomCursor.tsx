@@ -4,11 +4,7 @@ import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
-/**
- * CustomCursor — refined desktop-only precision dot + spring-damped outer halo
- * that adapts color on light/dark pages and displays contextual micro-labels
- * whenever hovering elements marked with `data-cursor="LABEL"`.
- */
+/* CustomCursor: refined desktop-only precision dot and spring outer halo */
 export function CustomCursor() {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
@@ -98,13 +94,13 @@ export function CustomCursor() {
         className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2"
       >
         <div
-          className={`flex items-center justify-center rounded-full transition-all duration-200 ease-out ${
+          className={`flex items-center justify-center rounded-full transition-[width,height,background-color,border-color,padding] duration-200 ease-out ${
             hasLabel
-              ? "px-3.5 py-1.5 bg-[#E85D3F] text-[#0A0A0C] shadow-[0_8px_28px_rgba(232,93,63,0.45)]"
+              ? "px-3.5 py-1.5 bg-[#E85D3F] text-[#0A0A0B]"
               : isPointer
                 ? isLightPage
-                  ? "h-11 w-11 border border-[#E85D3F] bg-[#E85D3F]/12"
-                  : "h-11 w-11 border border-[#E85D3F] bg-[#E85D3F]/14"
+                  ? "h-11 w-11 border border-[#E85D3F] bg-[#E85D3F]/10"
+                  : "h-11 w-11 border border-[#E85D3F] bg-[#E85D3F]/12"
                 : isLightPage
                   ? "h-8 w-8 border border-[#121215]/35"
                   : "h-8 w-8 border border-[#F4F1EA]/35"

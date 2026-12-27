@@ -8,24 +8,22 @@
 }
 
 :root {
-  --bg: #0a0a0c;
-  --bg-elevated: #111115;
-  --bg-card: #141419;
+  --bg: #0a0a0b;
+  --bg-elevated: #111114;
+  --bg-card: #151519;
   --ink: #f4f1ea;
-  --ink-muted: #a19c92;
-  --ink-subtle: #69655e;
-  --border: rgba(244, 241, 234, 0.11);
-  --border-strong: rgba(244, 241, 234, 0.24);
+  --ink-muted: #a39e95;
+  --ink-subtle: #6e6a63;
+  --border: rgba(244, 241, 234, 0.1);
+  --border-strong: rgba(244, 241, 234, 0.22);
   --accent: #e85d3f;
-  --accent-glow: rgba(232, 93, 63, 0.25);
   --tech: #62c5d8;
-  --cinema: #e5b869;
 
   --gallery-bg: #f3efe7;
-  --gallery-card: #fbf9f4;
+  --gallery-card: #faf8f3;
   --gallery-ink: #121215;
   --gallery-muted: #5a564e;
-  --gallery-border: rgba(18, 18, 21, 0.12);
+  --gallery-border: rgba(18, 18, 21, 0.1);
 }
 
 html {
@@ -33,6 +31,19 @@ html {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* R-39: interactive affordance baseline */
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 /* Custom cursor polish on fine-pointer desktops only */
@@ -67,42 +78,109 @@ body {
 
 ::selection {
   background-color: var(--accent);
-  color: #0a0a0c;
+  color: #0a0a0b;
 }
 
-/* Editorial hairlines & blueprint grids */
-.bg-blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(244, 241, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
+/* Technical grid reserved strictly for IT architecture schematics */
 .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(98, 197, 216, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(98, 197, 216, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(98, 197, 216, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(98, 197, 216, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.bg-gallery-grid {
-  background-image:
-    linear-gradient(to right, rgba(18, 18, 21, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 18, 21, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Tactile Frosted Glass Surfaces (optical blur + saturation + top specular rim) */
+.glass-nav-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 32, 0.62) 0%,
+    rgba(14, 14, 18, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Subtle cinematic grain overlay */
+.glass-nav-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.72) 0%,
+    rgba(246, 242, 234, 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(18, 18, 21, 0.13);
+  box-shadow:
+    0 14px 36px rgba(18, 18, 21, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-dropdown-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 30, 0.84) 0%,
+    rgba(15, 15, 19, 0.78) 100%
+  );
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-dropdown-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.88) 0%,
+    rgba(246, 242, 234, 0.82) 100%
+  );
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(18, 18, 21, 0.14);
+  box-shadow:
+    0 24px 52px rgba(18, 18, 21, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    165deg,
+    rgba(24, 24, 30, 0.62) 0%,
+    rgba(14, 14, 18, 0.48) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
+}
+
+.glass-chip {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 30, 0.56) 0%,
+    rgba(13, 13, 17, 0.44) 100%
+  );
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle paper/film grain */
 .film-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.032;
+  opacity: 0.024;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Kinetic marquee animations */
+/* Marquee keyframes with pause support */
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);
@@ -124,17 +202,19 @@ body {
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 36s linear infinite;
+  animation: marquee-left 38s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 40s linear infinite;
+  animation: marquee-right 42s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee-left,
-.marquee-wrapper:hover .animate-marquee-right {
+.marquee-wrapper:hover .animate-marquee-right,
+.marquee-paused .animate-marquee-left,
+.marquee-paused .animate-marquee-right {
   animation-play-state: paused;
 }
 
@@ -155,14 +235,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0c;
+  background: #0a0a0b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 241, 234, 0.18);
+  background: rgba(244, 241, 234, 0.16);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(232, 93, 63, 0.7);
+  background: rgba(232, 93, 63, 0.65);
 }

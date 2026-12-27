@@ -14,3 +14,7 @@ npm-debug.log*
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+
+# local agent skills & audit logs
+.agents/
+anti-slop/

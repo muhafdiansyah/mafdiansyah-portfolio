@@ -17,8 +17,8 @@ interface TiltCardProps {
 }
 
 /**
- * TiltCard — tactile 3D perspective card with spring-damped pitch/yaw rotation
- * and subtle cursor-tracking specular sheen.
+ * TiltCard: tactile 3D perspective card with spring-damped pitch/yaw rotation
+ * and subtle cursor-tracking sheen.
  */
 export function TiltCard({
   children,
